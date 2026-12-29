@@ -1,96 +1,96 @@
 {
- "atualizado": "2026-12-29T20:11:27.748208+00:00",
+ "atualizado": "2026-12-29T20:23:30.371778+00:00",
  "acoes": [
   {
    "ticker": "^BVSP",
    "nome": "IBOVESPA",
-   "preco": 168627.56,
-   "variacao": 0.98,
+   "preco": 168394.39,
+   "variacao": 0.84,
    "maxima": 168840.109375,
    "minima": 166998.5625,
    "volume": 0,
    "min52": 160059,
    "max52": 209714,
    "valorMercado": null,
-   "coletado": "2026-12-29T20:11:12.816474+00:00"
+   "coletado": "2026-12-29T20:23:15.481236+00:00"
   },
   {
    "ticker": "PETR4",
    "nome": "PETR4",
-   "preco": 42.32,
-   "variacao": 1.66,
+   "preco": 42.24,
+   "variacao": 1.47,
    "maxima": 42.38,
    "minima": 41.76,
-   "volume": 42423400,
+   "volume": 42782000,
    "min52": 29.53,
    "max52": 59.79,
    "valorMercado": 570743927379,
-   "coletado": "2026-12-29T20:11:13.910651+00:00"
+   "coletado": "2026-12-29T20:23:16.647028+00:00"
   },
   {
    "ticker": "VALE3",
    "nome": "VALE3",
-   "preco": 54.91,
-   "variacao": -0.56,
+   "preco": 54.9,
+   "variacao": -0.58,
    "maxima": 55.26,
    "minima": 54.71,
-   "volume": 7114100,
+   "volume": 7327400,
    "min52": 54.19,
    "max52": 91.62,
    "valorMercado": 220081189449,
-   "coletado": "2026-12-29T20:11:14.986151+00:00"
+   "coletado": "2026-12-29T20:23:17.741659+00:00"
   },
   {
    "ticker": "ITUB4",
    "nome": "ITUB4",
-   "preco": 39.45,
-   "variacao": 0.28,
+   "preco": 39.41,
+   "variacao": 0.18,
    "maxima": 39.54,
    "minima": 39.08,
-   "volume": 12320900,
+   "volume": 12680100,
    "min52": 37.35,
    "max52": 50.85,
    "valorMercado": 461662143939,
-   "coletado": "2026-12-29T20:11:16.043589+00:00"
+   "coletado": "2026-12-29T20:23:18.806586+00:00"
   },
   {
    "ticker": "BBDC4",
    "nome": "BBDC4",
-   "preco": 14.01,
-   "variacao": -2.3,
+   "preco": 13.99,
+   "variacao": -2.44,
    "maxima": 14.15,
    "minima": 13.95,
-   "volume": 21962700,
+   "volume": 22409800,
    "min52": 13.44,
    "max52": 23,
    "valorMercado": 153544047244,
-   "coletado": "2026-12-29T20:11:17.094717+00:00"
+   "coletado": "2026-12-29T20:23:19.874765+00:00"
   },
   {
    "ticker": "BBAS3",
    "nome": "BBAS3",
-   "preco": 14.87,
-   "variacao": 2.2,
+   "preco": 14.84,
+   "variacao": 1.99,
    "maxima": 15.15,
    "minima": 14.53,
-   "volume": 24191900,
+   "volume": 25840400,
    "min52": 14.02,
    "max52": 27.81,
    "valorMercado": 83208779802,
-   "coletado": "2026-12-29T20:11:18.141844+00:00"
+   "coletado": "2026-12-29T20:23:20.924131+00:00"
   },
   {
    "ticker": "ABEV3",
    "nome": "ABEV3",
-   "preco": 15.05,
-   "variacao": 0.13,
+   "preco": 15.03,
+   "variacao": 0,
    "maxima": 15.1,
    "minima": 14.92,
-   "volume": 11344000,
+   "volume": 11871600,
    "min52": 13.34,
    "max52": 17.04,
    "valorMercado": 232669885339,
-   "coletado": "2026-12-29T20:11:19.235705+00:00"
+   "coletado": "2026-12-29T20:23:22.028902+00:00"
   },
   {
    "ticker": "ITSA4",
@@ -99,76 +99,76 @@
    "variacao": 0.78,
    "maxima": 12.99,
    "minima": 12.8,
-   "volume": 7087900,
+   "volume": 7322000,
    "min52": 11.63,
    "max52": 16.63,
    "valorMercado": 144678032550,
-   "coletado": "2026-12-29T20:11:20.282737+00:00"
+   "coletado": "2026-12-29T20:23:23.158690+00:00"
   },
   {
    "ticker": "WEGE3",
    "nome": "WEGE3",
-   "preco": 47.45,
-   "variacao": 0.66,
+   "preco": 47.42,
+   "variacao": 0.59,
    "maxima": 47.71,
    "minima": 47.19,
-   "volume": 2166000,
+   "volume": 2213900,
    "min52": 41.15,
    "max52": 54.53,
    "valorMercado": 197799989861,
-   "coletado": "2026-12-29T20:11:21.381216+00:00"
+   "coletado": "2026-12-29T20:23:24.293906+00:00"
   },
   {
    "ticker": "B3SA3",
    "nome": "B3SA3",
-   "preco": 15.5,
-   "variacao": 1.31,
+   "preco": 15.47,
+   "variacao": 1.11,
    "maxima": 15.53,
    "minima": 15.22,
-   "volume": 17100500,
+   "volume": 17322300,
    "min52": 11.83,
    "max52": 24.28,
    "valorMercado": 74334946337,
-   "coletado": "2026-12-29T20:11:22.482201+00:00"
+   "coletado": "2026-12-29T20:23:25.374197+00:00"
   },
   {
    "ticker": "PRIO3",
    "nome": "PRIO3",
-   "preco": 60.06,
-   "variacao": 2.44,
+   "preco": 59.97,
+   "variacao": 2.29,
    "maxima": 60.31,
    "minima": 58.76,
-   "volume": 20603000,
+   "volume": 20658400,
    "min52": 40.19,
    "max52": 74.6,
    "valorMercado": 48863278506,
-   "coletado": "2026-12-29T20:11:23.544298+00:00"
+   "coletado": "2026-12-29T20:23:26.456194+00:00"
   },
   {
    "ticker": "RENT3",
    "nome": "RENT3",
-   "preco": 28.31,
-   "variacao": 0.32,
+   "preco": 28.26,
+   "variacao": 0.14,
    "maxima": 28.51,
    "minima": 27.76,
-   "volume": 3646300,
+   "volume": 3840900,
    "min52": 26.21,
    "max52": 54.87,
    "valorMercado": 31385838144,
-   "coletado": "2026-12-29T20:11:24.590152+00:00"
+   "coletado": "2026-12-29T20:23:27.521810+00:00"
   },
   {
    "ticker": "MGLU3",
    "nome": "MGLU3",
-   "preco": 8.6,
-   "variacao": -14.6,
+   "preco": 8.48,
+   "variacao": -15.79,
    "maxima": 9.55,
-   "minima": 8.53,
-   "volume": 54910200,
+   "minima": 8.48,
+   "volume": 56215500,
    "min52": 3.76,
    "max52": 13.93,
    "valorMercado": 7811249102,
-   "coletado": "2026-12-29T20:11:25.631941+00:00"
+   "coletado": "2026-12-29T20:23:28.568945+00:00"
   }
  ],
  "economico": {
@@ -176,10 +176,22 @@
  },
  "noticias": [
   {
+   "titulo": "Dólar fecha perto da estabilidade e Bolsa sobe com ajuda da Petrobras",
+   "fonte": "UOL Economia",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZ3FNNGUwc1RQeWJzeFRGRTUxeS1iSUZWR3RFN0JCSmg4ZURpd0hkWmdVM19jZ3IzdnVRTi1SVzQ0Smt3RnNhckZwLXZQVTcxV3hHQy1aMF9vRmx0d3Nfb1FDSGxxUVNrcDlVajNQZUw1SzlUWWlVSzh4R2l6dUZKUjlmbG1reDBDT0Q0c0R4NGtBLXp1a1pkZWJuMGZHdnV0bjlrT1BJU2cyOXRaTkc1Tk54eWhOX2ZTSEE?oc=5",
+   "data": "2026-12-29T20:15:20+00:00"
+  },
+  {
    "titulo": "GFSA3 salta 40% e MGLU3 perde 14,3% na bolsa; Ibovespa sobe 1% hoje",
    "fonte": "Visno Invest",
    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZ21YU1ZDWWNPM0FFRGY0OVVoY2h6d2dUYmlJdmhHeENzc05adXlkTjdta2VGLVlhcEZWbWsxd25nQWFjZnhJVUJNbEhGNVJaQjhyVi1scUlrdU5Fazl0YjRNZjNkTXhWZUdaUng5OTN1Tjd6WVBGcjY2MkpMX25MVkFGMHFydXNxRUNxSnlvM2RoZ0twNjZlRmFSUEl5UTFSU2c?oc=5",
    "data": "2026-12-29T19:40:45+00:00"
+  },
+  {
+   "titulo": "Ibovespa ganha força com Petrobras e bancos; dólar fica parado no penúltimo pregão do ano",
+   "fonte": "Exame",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1GSVhXcjVLdlFvclNFRXAxRDF2Y01XSE9EQzUwY1RHZTZoa0JyeUJUbUdiYmhXU0FDejNLQXpFRXNWVGtTUlltZVk3RDk4b1JIWElDR3g4R0NNQVFqaGZhczBXbGJwNHp6V0E0?oc=5",
+   "data": "2026-12-29T19:09:04+00:00"
   },
   {
    "titulo": "Informações Financeiras",
@@ -216,18 +228,6 @@
    "fonte": "ISTOÉ DINHEIRO",
    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPeWVPWDdLVFN4aGZkRC0yY3dqV2p0dHBVcW85ODV6amdUV3k0WXlORjFOWlBFbTUtVGVXVjJwOXVWZ05EdDNzNUNjTUcwWHlrOGdJVFZCZmgzekMxamFQM19DanhIT256R1pVcmhwMTlKZUktaEc1TzhZeERXZzQ2ejRqR1o5QQ?oc=5",
    "data": "2026-12-29T17:26:46+00:00"
-  },
-  {
-   "titulo": "Ibovespa escapa da queda puxado pela Petrobras após ataque dos EUA a Cuba; dólar sobe",
-   "fonte": "Estadão",
-   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQaUNyOHJIVzA2bU4tc0ZOTXowRlFqZ0stVFloeGV2NzQxcWVOclhROElQcTh6VXdUby01WmE0Q3gtdzNXVWdlNlhCQ2dwUjl4Y0FhUVdObVE2T1JLV3pqUXdEbUNEcklHcW9ubjJxdU5IcG1CcGZIeldfa2F1MzZib0Zva09mS3R4THpBTFN0dFI5UTV0UlpCVmpFX3FRWTlQX3B2eWV6M0E4OHlQcUpjNGNrcURnX1JtWlYxQTRwQ1hFSy0zZkZERm5SU01ZQmdMaDU1WkhwZkVLXzJzcnVpS2h0UWZCSDUt?oc=5",
-   "data": "2026-12-29T17:25:19+00:00"
-  },
-  {
-   "titulo": "Ibovespa e dólar operam sob cautela no Brasil com mínima histórica de desemprego e IGP-M",
-   "fonte": "Brasil Inovador",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPLUdLdWQtVS1KQ3JMczZYRFd5N1RMUkpPLU1TSUVPbkNJQWNhX2NOQmxyNklmUHk1VDlFWjlzbkJfVW0tbkw3Sk1QemJlWGR3NDlmUk9uTkhNYWszRVBQWHRCbGltdHQwWHhDWHRlV1NTeVc3RUJ6WUVRNXJjbGdxck1NVzV2Q3pVa09FYzdnbWpkWHhZVWNuYlZndHVOTnF6OUZsOUF1OEpPbDVNM0pNM0dqcGp3Vnd3bmow?oc=5",
-   "data": "2026-12-29T17:12:50+00:00"
   }
  ]
 }
