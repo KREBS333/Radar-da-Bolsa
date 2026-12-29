@@ -1,44 +1,44 @@
 {
- "atualizado": "2026-12-29T20:10:20.992016+00:00",
+ "atualizado": "2026-12-29T20:11:27.748208+00:00",
  "acoes": [
   {
    "ticker": "^BVSP",
    "nome": "IBOVESPA",
-   "preco": 168661.17,
-   "variacao": 1,
+   "preco": 168627.56,
+   "variacao": 0.98,
    "maxima": 168840.109375,
    "minima": 166998.5625,
    "volume": 0,
    "min52": 160059,
    "max52": 209714,
    "valorMercado": null,
-   "coletado": "2026-12-29T20:10:06.059210+00:00"
+   "coletado": "2026-12-29T20:11:12.816474+00:00"
   },
   {
    "ticker": "PETR4",
    "nome": "PETR4",
-   "preco": 42.31,
-   "variacao": 1.63,
+   "preco": 42.32,
+   "variacao": 1.66,
    "maxima": 42.38,
    "minima": 41.76,
-   "volume": 42411200,
+   "volume": 42423400,
    "min52": 29.53,
    "max52": 59.79,
    "valorMercado": 570743927379,
-   "coletado": "2026-12-29T20:10:07.130886+00:00"
+   "coletado": "2026-12-29T20:11:13.910651+00:00"
   },
   {
    "ticker": "VALE3",
    "nome": "VALE3",
-   "preco": 54.9,
-   "variacao": -0.58,
+   "preco": 54.91,
+   "variacao": -0.56,
    "maxima": 55.26,
    "minima": 54.71,
-   "volume": 7112700,
+   "volume": 7114100,
    "min52": 54.19,
    "max52": 91.62,
    "valorMercado": 220081189449,
-   "coletado": "2026-12-29T20:10:08.196022+00:00"
+   "coletado": "2026-12-29T20:11:14.986151+00:00"
   },
   {
    "ticker": "ITUB4",
@@ -47,11 +47,11 @@
    "variacao": 0.28,
    "maxima": 39.54,
    "minima": 39.08,
-   "volume": 12307800,
+   "volume": 12320900,
    "min52": 37.35,
    "max52": 50.85,
    "valorMercado": 461662143939,
-   "coletado": "2026-12-29T20:10:09.330249+00:00"
+   "coletado": "2026-12-29T20:11:16.043589+00:00"
   },
   {
    "ticker": "BBDC4",
@@ -64,7 +64,7 @@
    "min52": 13.44,
    "max52": 23,
    "valorMercado": 153544047244,
-   "coletado": "2026-12-29T20:10:10.461180+00:00"
+   "coletado": "2026-12-29T20:11:17.094717+00:00"
   },
   {
    "ticker": "BBAS3",
@@ -73,11 +73,11 @@
    "variacao": 2.2,
    "maxima": 15.15,
    "minima": 14.53,
-   "volume": 24113200,
+   "volume": 24191900,
    "min52": 14.02,
    "max52": 27.81,
    "valorMercado": 83208779802,
-   "coletado": "2026-12-29T20:10:11.491262+00:00"
+   "coletado": "2026-12-29T20:11:18.141844+00:00"
   },
   {
    "ticker": "ABEV3",
@@ -86,11 +86,11 @@
    "variacao": 0.13,
    "maxima": 15.1,
    "minima": 14.92,
-   "volume": 11335800,
+   "volume": 11344000,
    "min52": 13.34,
    "max52": 17.04,
    "valorMercado": 232669885339,
-   "coletado": "2026-12-29T20:10:12.618765+00:00"
+   "coletado": "2026-12-29T20:11:19.235705+00:00"
   },
   {
    "ticker": "ITSA4",
@@ -103,33 +103,33 @@
    "min52": 11.63,
    "max52": 16.63,
    "valorMercado": 144678032550,
-   "coletado": "2026-12-29T20:10:13.659850+00:00"
+   "coletado": "2026-12-29T20:11:20.282737+00:00"
   },
   {
    "ticker": "WEGE3",
    "nome": "WEGE3",
-   "preco": 47.48,
-   "variacao": 0.72,
+   "preco": 47.45,
+   "variacao": 0.66,
    "maxima": 47.71,
    "minima": 47.19,
-   "volume": 2153100,
+   "volume": 2166000,
    "min52": 41.15,
    "max52": 54.53,
    "valorMercado": 197799989861,
-   "coletado": "2026-12-29T20:10:14.727349+00:00"
+   "coletado": "2026-12-29T20:11:21.381216+00:00"
   },
   {
    "ticker": "B3SA3",
    "nome": "B3SA3",
-   "preco": 15.51,
-   "variacao": 1.37,
+   "preco": 15.5,
+   "variacao": 1.31,
    "maxima": 15.53,
    "minima": 15.22,
-   "volume": 17082700,
+   "volume": 17100500,
    "min52": 11.83,
    "max52": 24.28,
    "valorMercado": 74334946337,
-   "coletado": "2026-12-29T20:10:15.758763+00:00"
+   "coletado": "2026-12-29T20:11:22.482201+00:00"
   },
   {
    "ticker": "PRIO3",
@@ -142,20 +142,20 @@
    "min52": 40.19,
    "max52": 74.6,
    "valorMercado": 48863278506,
-   "coletado": "2026-12-29T20:10:16.857452+00:00"
+   "coletado": "2026-12-29T20:11:23.544298+00:00"
   },
   {
    "ticker": "RENT3",
    "nome": "RENT3",
-   "preco": 28.32,
-   "variacao": 0.35,
+   "preco": 28.31,
+   "variacao": 0.32,
    "maxima": 28.51,
    "minima": 27.76,
-   "volume": 3642500,
+   "volume": 3646300,
    "min52": 26.21,
    "max52": 54.87,
    "valorMercado": 31385838144,
-   "coletado": "2026-12-29T20:10:17.975034+00:00"
+   "coletado": "2026-12-29T20:11:24.590152+00:00"
   },
   {
    "ticker": "MGLU3",
@@ -164,11 +164,11 @@
    "variacao": -14.6,
    "maxima": 9.55,
    "minima": 8.53,
-   "volume": 54887100,
+   "volume": 54910200,
    "min52": 3.76,
    "max52": 13.93,
    "valorMercado": 7811249102,
-   "coletado": "2026-12-29T20:10:19.036837+00:00"
+   "coletado": "2026-12-29T20:11:25.631941+00:00"
   }
  ],
  "economico": {
