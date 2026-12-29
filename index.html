@@ -2,10 +2,9 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radar da Bolsa - Análise de Ações e Dividendos</title>
-<meta name="description" content="Painel completo de ações da B3: cotações em tempo real, maiores altas e quedas, indicadores fundamentais (P/L, DY, ROE), calendário de dividendos e simulador.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar da Bolsa | Inteligência Financeira</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 :root {
@@ -16,17 +15,14 @@
   --mute: #8b949e;
   --line: #30363d;
   --accent: #2f81f7;
-  --accent-bg: rgba(47, 129, 247, 0.15);
-  --onaccent: #ffffff;
+  --accent-bg: rgba(47, 129, 247, 0.1);
   --up: #3fb950;
-  --up-bg: rgba(63, 185, 80, 0.12);
   --down: #f85149;
-  --down-bg: rgba(248, 81, 73, 0.12);
   --gold: #d29922;
-  color-scheme: dark;
+  --border-radius: 12px;
 }
 
-:root[data-theme="light"] {
+[data-theme="light"] {
   --bg: #f6f8fa;
   --card: #ffffff;
   --card-hover: #f3f4f6;
@@ -34,1364 +30,440 @@
   --mute: #656d76;
   --line: #d0d7de;
   --accent: #0969da;
-  --accent-bg: rgba(9, 105, 218, 0.1);
-  --onaccent: #ffffff;
+  --accent-bg: rgba(9, 105, 218, 0.05);
   --up: #1a7f37;
-  --up-bg: rgba(26, 127, 55, 0.1);
   --down: #cf222e;
-  --down-bg: rgba(207, 34, 46, 0.1);
-  --gold: #9a6700;
-  color-scheme: light;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 14px/1.5 "IBM Plex Sans", system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  font: 14px/1.6 "Inter", system-ui, sans-serif;
 }
 
 header {
-  border-bottom: 1px solid var(--line);
   background: var(--card);
+  border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
 }
 
-.header-container {
-  max-width: 1080px;
+.nav-container {
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 12px 16px;
+  padding: 12px 20px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  align-items: center;
 }
 
-.brand {
+.logo {
   display: flex;
   align-items: center;
   gap: 10px;
-  text-decoration: none;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
   color: var(--fg);
+  text-decoration: none;
 }
 
-.brand-icon {
-  width: 32px;
-  height: 32px;
-  background: linear-gradient(135deg, var(--accent), #1f6beb);
-  border-radius: 8px;
+.logo-icon {
+  width: 34px;
+  height: 34px;
+  background: var(--accent);
+  color: white;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: Sora, sans-serif;
-  font-weight: 700;
-  color: #fff;
-  font-size: 16px;
+  border-radius: 8px;
 }
 
-h1.title {
-  font: 700 18px/1.2 Sora, sans-serif;
-  margin: 0;
-  letter-spacing: -0.3px;
+/* Ticker Marquee */
+.ticker-wrap {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  padding: 8px 0;
 }
 
-.subtitle {
-  font-size: 12px;
-  color: var(--mute);
-  margin: 0;
+.ticker-move {
+  display: flex;
+  gap: 25px;
+  padding-left: 20px;
+  animation: ticker 40s linear infinite;
 }
 
-.header-actions {
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-item {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.theme-toggle {
-  background: transparent;
-  border: 1px solid var(--line);
-  color: var(--fg);
-  padding: 6px 10px;
-  border-radius: 6px;
-  cursor: pointer;
+  white-space: nowrap;
+  font-weight: 600;
   font-size: 13px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.theme-toggle:hover { background: var(--card-hover); }
-
-main {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 20px 16px 40px;
-  display: grid;
-  gap: 20px;
 }
 
-/* Ticker Bar */
-.ticker-bar {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  scrollbar-width: thin;
-}
-.ticker-card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 12px;
-  min-width: 130px;
-  flex: 0 0 auto;
-}
-.ticker-name { font-size: 11px; color: var(--mute); font-weight: 500; }
-.ticker-val { font: 600 14px Sora, sans-serif; margin-top: 2px; font-variant-numeric: tabular-nums; }
-.ticker-change { font-size: 11px; font-weight: 600; margin-top: 2px; }
+.ticker-name { color: var(--mute); }
 
-/* Navegação por abas */
-nav.tabs {
+/* Tabs */
+.tabs-container {
+  max-width: 1200px;
+  margin: 20px auto 0;
+  padding: 0 20px;
+}
+
+.tabs {
   display: flex;
-  gap: 4px;
-  border-bottom: 1px solid var(--line);
+  gap: 8px;
   overflow-x: auto;
   scrollbar-width: none;
+  border-bottom: 1px solid var(--line);
 }
-nav.tabs::-webkit-scrollbar { display: none; }
 
-nav.tabs button {
-  background: transparent;
+.tabs button {
+  padding: 10px 20px;
+  background: none;
   border: none;
   color: var(--mute);
-  padding: 10px 14px;
-  font: 600 13px Sora, sans-serif;
+  font-weight: 600;
   cursor: pointer;
   border-bottom: 2px solid transparent;
+  transition: 0.2s;
   white-space: nowrap;
-  transition: all 0.15s ease;
 }
 
-nav.tabs button:hover { color: var(--fg); }
-nav.tabs button[aria-selected="true"] {
+.tabs button[aria-selected="true"] {
   color: var(--accent);
   border-bottom-color: var(--accent);
 }
 
-.panel { display: grid; gap: 20px; }
-.panel[hidden] { display: none !important; }
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  gap: 20px;
+}
 
-/* Components */
-section.card {
+.panel { display: grid; gap: 20px; }
+.panel[hidden] { display: none; }
+
+/* Dashboard Cards */
+.card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 18px;
+  border-radius: var(--border-radius);
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-h2.card-title {
-  font: 600 16px Sora, sans-serif;
-  margin: 0 0 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.grid-2 {
+.grid-main {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 18px;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
 }
 
-.grid-4 {
+@media (max-width: 900px) {
+  .grid-main { grid-template-columns: 1fr; }
+}
+
+.stat-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
+  gap: 15px;
+  margin-bottom: 20px;
 }
 
-.stat-box {
+.stat-card {
   background: var(--bg);
+  padding: 15px;
+  border-radius: 10px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 12px;
 }
-.stat-lbl { font-size: 12px; color: var(--mute); }
-.stat-val { font: 700 20px Sora, sans-serif; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+.stat-label { font-size: 12px; color: var(--mute); font-weight: 500; }
+.stat-value { font-size: 22px; font-weight: 700; margin: 4px 0; font-family: 'Sora', sans-serif; }
 
 .up { color: var(--up); }
 .down { color: var(--down); }
-.badge-up { background: var(--up-bg); color: var(--up); padding: 2px 6px; border-radius: 4px; font-weight: 600; font-size: 12px; }
-.badge-down { background: var(--down-bg); color: var(--down); padding: 2px 6px; border-radius: 4px; font-weight: 600; font-size: 12px; }
-
-/* List items */
-.stock-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
-}
-.stock-item:last-child { border-bottom: none; }
-.stock-symbol { font: 600 14px Sora, sans-serif; }
-.stock-desc { font-size: 12px; color: var(--mute); margin-top: 1px; }
-.stock-price { text-align: right; font-variant-numeric: tabular-nums; }
-.stock-p { font-weight: 600; }
-
-.progress-bar {
-  height: 4px;
-  border-radius: 2px;
-  margin-top: 4px;
-  background: var(--line);
-  overflow: hidden;
-}
-.progress-fill { height: 100%; border-radius: 2px; }
-.progress-fill.up { background: var(--up); }
-.progress-fill.down { background: var(--down); }
 
 /* Tables */
-.table-wrapper { overflow-x: auto; }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-  font-size: 13px;
-}
-th {
-  text-align: left;
-  padding: 10px 12px;
-  color: var(--mute);
-  font-weight: 600;
-  border-bottom: 1px solid var(--line);
-  background: rgba(0,0,0,0.02);
-}
-td {
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--line);
-}
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; padding: 12px; color: var(--mute); font-size: 12px; border-bottom: 1px solid var(--line); }
+td { padding: 14px 12px; border-bottom: 1px solid var(--line); }
 tr:hover td { background: var(--card-hover); }
 
-/* Forms & Inputs */
-.form-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: flex-end;
-}
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-  min-width: 160px;
-}
-label { font-size: 12px; font-weight: 600; color: var(--mute); }
-input, select, button.btn {
-  font: inherit;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--fg);
-  padding: 9px 12px;
-  outline: none;
-}
-input:focus, select:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent-bg);
-}
-button.btn {
-  background: var(--card);
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.15s;
-}
-button.btn-primary {
-  background: var(--accent);
-  color: var(--onaccent);
-  border-color: var(--accent);
-}
-button.btn-primary:hover { opacity: 0.9; }
-
-/* Raio-X Card */
-.stock-card-full {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 18px;
-  display: grid;
-  gap: 14px;
-}
-.stock-card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.metrics-pill-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: 10px;
-  background: var(--bg);
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid var(--line);
-}
-.metric-pill { display: flex; flex-direction: column; }
-.metric-pill .lbl { font-size: 11px; color: var(--mute); }
-.metric-pill .val { font: 600 13px Sora, sans-serif; margin-top: 2px; }
-
-/* AI Chat */
-.chat-box {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-height: 400px;
-  overflow-y: auto;
-  padding: 12px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
-.chat-msg {
-  padding: 10px 14px;
-  border-radius: 8px;
-  max-width: 85%;
-  line-height: 1.5;
-}
-.chat-msg.user {
-  background: var(--accent-bg);
-  color: var(--fg);
-  align-self: flex-end;
-  border: 1px solid var(--accent);
-}
-.chat-msg.assistant {
-  background: var(--card);
-  color: var(--fg);
-  align-self: flex-start;
-  border: 1px solid var(--line);
-  white-space: pre-wrap;
-}
-
-.mute-text { color: var(--mute); font-size: 12px; }
-.live-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: var(--up);
-  border-radius: 50%;
-  margin-right: 4px;
-  box-shadow: 0 0 8px var(--up);
-}
-
-/* Guia Educacional / Raio-X */
-.guide-section { margin-top: 4px; }
+/* Raio-X Professional Layout */
 .guide-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-  gap: 14px;
-  margin-top: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
 }
-.guide-card {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-.guide-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-.guide-card-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-.guide-number {
-  flex: 0 0 auto;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
+
+.guide-step {
+  padding: 20px;
+  border-left: 4px solid var(--accent);
   background: var(--accent-bg);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font: 700 12px Sora, sans-serif;
-  border: 1px solid var(--accent);
-}
-.guide-card h3 {
-  margin: 0;
-  font: 600 14px/1.3 Sora, sans-serif;
-  color: var(--fg);
-}
-.guide-card p { margin: 0; color: var(--mute); font-size: 12.5px; line-height: 1.55; }
-.guide-card ul {
-  margin: 0;
-  padding-left: 18px;
-  color: var(--fg);
-  font-size: 12.5px;
-  line-height: 1.65;
-}
-.guide-card ul li strong { color: var(--fg); }
-
-.guide-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12.5px;
-}
-.guide-table th, .guide-table td {
-  text-align: left;
-  padding: 5px 6px;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
-}
-.guide-table th {
-  color: var(--accent);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-  background: transparent;
-}
-.guide-table td:first-child { font-weight: 600; white-space: nowrap; }
-
-.methods-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px;
-  margin-top: 12px;
-}
-.method-card {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 16px;
-  border-left: 3px solid var(--accent);
-}
-.method-card h4 {
-  margin: 0 0 6px;
-  font: 600 14px Sora, sans-serif;
-}
-.method-card p { margin: 0; color: var(--mute); font-size: 12.5px; line-height: 1.55; }
-
-.formula-box {
-  margin-top: 20px;
-  background: var(--accent-bg);
-  border: 1px solid var(--accent);
-  border-radius: 10px;
-  padding: 16px;
-}
-.formula-box h3 {
-  margin: 0 0 4px;
-  font: 600 14px Sora, sans-serif;
-  color: var(--accent);
-}
-.formula-list {
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 8px;
-}
-.formula-list li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 8px 10px;
-  font-size: 12.5px;
-  font-weight: 500;
-}
-.formula-list li::before {
-  content: "✓";
-  color: var(--up);
-  font-weight: 700;
-  flex: 0 0 auto;
-}
-
-.tip-box {
-  margin-top: 16px;
-  border-left: 3px solid var(--gold);
-  background: rgba(210, 153, 34, 0.08);
-  padding: 14px 16px;
   border-radius: 0 8px 8px 0;
-  font-size: 13px;
-  line-height: 1.65;
 }
-.tip-box strong { color: var(--gold); }
+
+.guide-step h3 { margin: 0 0 10px; font-family: 'Sora', sans-serif; font-size: 16px; }
+
+.btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+input, select {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  padding: 10px;
+  border-radius: 6px;
+  outline: none;
+}
+
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-container">
-    <a href="#" class="brand">
-      <div class="brand-icon">R</div>
-      <div>
-        <h1 class="title">Radar da Bolsa</h1>
-        <p class="subtitle"><span class="live-dot"></span> B3 & Mercado Financeiro</p>
-      </div>
+  <div class="nav-container">
+    <a href="#" class="logo">
+      <div class="logo-icon">B</div>
+      Radar da Bolsa
     </a>
-    <div class="header-actions">
-      <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Alternar tema">
-        🌙 Tema
-      </button>
-    </div>
+    <button class="btn" style="background:none; border:1px solid var(--line); color:var(--fg)" onclick="document.body.dataset.theme = document.body.dataset.theme === 'light' ? 'dark' : 'light'">🌓 Tema</button>
   </div>
 </header>
 
-<main>
-  <!-- Barra Superior de Cotações Rápida -->
-  <div class="ticker-bar" id="topTickerBar">
-    <!-- Renderizado dinamicamente pelo JS -->
+<div class="ticker-wrap">
+  <div class="ticker-move" id="tickerContainer">
+    <!-- Tickers -->
   </div>
+</div>
 
-  <!-- Navegação por Abas -->
-  <nav class="tabs" role="tablist" id="mainTabs">
+<div class="tabs-container">
+  <nav class="tabs" id="mainTabs">
     <button role="tab" aria-selected="true" data-tab="hoje">Visão Geral</button>
-    <button role="tab" aria-selected="false" data-tab="acoes">Ações & Indicadores</button>
-    <button role="tab" aria-selected="false" data-tab="dividendos">Dividendos</button>
-    <button role="tab" aria-selected="false" data-tab="noticias">Notícias</button>
-    <button role="tab" aria-selected="false" data-tab="simular">Simulador</button>
-    <button role="tab" aria-selected="false" data-tab="raiox">Raio-X de Ação</button>
-    <button role="tab" aria-selected="false" data-tab="ia">Informações com IA</button>
+    <button role="tab" data-tab="acoes">Ações & Indicadores</button>
+    <button role="tab" data-tab="dividendos">Dividendos</button>
+    <button role="tab" data-tab="simular">Simulador</button>
+    <button role="tab" data-tab="raiox">Raio-X de Ação</button>
   </nav>
+</div>
 
-  <!-- PAINEL HOJE / VISÃO GERAL -->
+<main>
+  <!-- VISÃO GERAL -->
   <div class="panel" id="p-hoje">
-    <div class="grid-4">
-      <div class="stat-box">
-        <div class="stat-lbl">Ibovespa</div>
-        <div class="stat-val" id="st-ibov">166.997</div>
-        <div class="ticker-change up" id="st-ibov-chg">+0,01%</div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-label">IBOVESPA</div>
+        <div class="stat-value" id="val-ibov">128.500</div>
+        <div class="up" id="pct-ibov">+0,45%</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-lbl">Dólar Comercial</div>
-        <div class="stat-val" id="st-usd">R$ 5,68</div>
-        <div class="ticker-change up" id="st-usd-chg">+0,57%</div>
+      <div class="stat-card">
+        <div class="stat-label">DÓLAR</div>
+        <div class="stat-value" id="val-usd">R$ 5,12</div>
+        <div class="down" id="pct-usd">-0,20%</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-lbl">Volume B3</div>
-        <div class="stat-val" id="st-vol">R$ 12,6 bi</div>
-        <div class="ticker-change" style="color:var(--mute)">Média R$ 15bi</div>
+      <div class="stat-card">
+        <div class="stat-label">VOLUME (24H)</div>
+        <div class="stat-value">R$ 22,4 bi</div>
       </div>
-      <div class="stat-box">
-        <div class="stat-lbl">Taxa Selic</div>
-        <div class="stat-val">13,75%</div>
-        <div class="ticker-change" style="color:var(--mute)">Meta do Copom</div>
+      <div class="stat-card">
+        <div class="stat-label">STATUS MERCADO</div>
+        <div class="stat-value" style="font-size:16px; color:var(--up)">● ABERTO</div>
       </div>
     </div>
 
-    <div class="grid-2">
-      <!-- Maiores Altas -->
+    <div class="grid-main">
       <section class="card">
-        <h2 class="card-title">
-          <span>🚀 Maiores Altas do Dia</span>
-          <span class="mute-text">B3</span>
-        </h2>
-        <div id="list-altas"></div>
+        <h2 style="margin-top:0">🔥 Maiores Altas do Dia</h2>
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>Ativo</th><th>Preço</th><th>Variação</th></tr></thead>
+            <tbody id="topAltas"></tbody>
+          </table>
+        </div>
       </section>
-
-      <!-- Maiores Quedas -->
       <section class="card">
-        <h2 class="card-title">
-          <span>📉 Maiores Quedas do Dia</span>
-          <span class="mute-text">B3</span>
-        </h2>
-        <div id="list-baixas"></div>
+        <h2 style="margin-top:0">📉 Maiores Quedas</h2>
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>Ativo</th><th>Preço</th><th>Variação</th></tr></thead>
+            <tbody id="topBaixas"></tbody>
+          </table>
+        </div>
       </section>
     </div>
-
-    <section class="card">
-      <h2 class="card-title">📌 O que movimentou o mercado hoje</h2>
-      <p style="margin-bottom: 8px;">O Ibovespa operou em tom de cautela no último pregão do ano, oscilando entre perdas de até 1,09% e recuperando o patamar de estabilidade no fechamento. O setor petroleiro (PETR4, PRIO3) e os grandes bancos garantiram suporte ao índice.</p>
-      <p class="mute-text" id="lastUpdatedNote">Carregando horário de atualização das cotações...</p>
-    </section>
   </div>
 
-  <!-- PAINEL AÇÕES & INDICADORES (ESTILO INVESTIDOR10) -->
-  <div class="panel" id="p-acoes" hidden>
-    <section class="card">
-      <h2 class="card-title">
-        <span>📊 Maiores Empresas da Bolsa (B3)</span>
-        <input type="text" id="filterAcoes" placeholder="Filtrar ticker..." style="font-size:12px; padding:4px 8px; width:140px;">
-      </h2>
-      <div class="table-wrapper">
-        <table id="tableAcoes">
-          <thead>
-            <tr>
-              <th>Ação</th>
-              <th>Preço</th>
-              <th>Dia %</th>
-              <th>P/L</th>
-              <th>DY (%)</th>
-              <th>P/VP</th>
-              <th>ROE (%)</th>
-              <th>Setor</th>
-            </tr>
-          </thead>
-          <tbody>
-            <!-- Preenchido dinamicamente -->
-          </tbody>
-        </table>
-      </div>
-      <p class="mute-text" style="margin-top:10px;">* Indicadores P/L, Dividend Yield e ROE são atualizados diariamente com base nas cotações e balanços.</p>
-    </section>
-  </div>
-
-  <!-- PAINEL DIVIDENDOS -->
-  <div class="panel" id="p-dividendos" hidden>
-    <section class="card">
-      <h2 class="card-title">💰 Calendário de Dividendos e JCP</h2>
-      <p class="mute-text" style="margin-bottom:14px;">Acompanhe os proventos anunciados e pagos recentemente pelas empresas da B3.</p>
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>Ticker</th>
-              <th>Empresa</th>
-              <th>Tipo</th>
-              <th>Valor por Ação</th>
-              <th>Data COM</th>
-              <th>Pagamento</th>
-              <th>DY Est.</th>
-            </tr>
-          </thead>
-          <tbody id="tableDividendos">
-            <tr><td>PETR4</td><td>Petrobras</td><td>Dividendos</td><td>R$ 0,55</td><td>15/12/2026</td><td>28/12/2026</td><td class="up">9.5%</td></tr>
-            <tr><td>VALE3</td><td>Vale</td><td>JCP</td><td>R$ 0,42</td><td>28/12/2026</td><td>15/01/2027</td><td class="up">6.2%</td></tr>
-            <tr><td>BBAS3</td><td>Banco do Brasil</td><td>Dividendos</td><td>R$ 0,36</td><td>11/12/2026</td><td>30/12/2026</td><td class="up">6.5%</td></tr>
-            <tr><td>ITUB4</td><td>Itaú Unibanco</td><td>JCP</td><td>R$ 0,21</td><td>30/12/2026</td><td>15/01/2027</td><td class="up">5.1%</td></tr>
-            <tr><td>BBDC4</td><td>Bradesco</td><td>JCP</td><td>R$ 0,18</td><td>30/12/2026</td><td>15/01/2027</td><td class="up">4.8%</td></tr>
-            <tr><td>TAEE11</td><td>Taesa</td><td>Dividendos</td><td>R$ 0,85</td><td>05/01/2027</td><td>28/01/2027</td><td class="up">9.8%</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </div>
-
-  <!-- PAINEL NOTÍCIAS -->
-  <div class="panel" id="p-noticias" hidden>
-    <section class="card">
-      <h2 class="card-title">🌍 Notícias do Mundo & Mercado</h2>
-      <p class="mute-text" style="margin-bottom:16px;">Principais acontecimentos que impactam a economia global e brasileira.</p>
-
-      <div class="grid-2">
-        <div class="guide-card">
-          <div class="guide-card-head">
-            <h3 style="color:var(--accent)">🇺S • Federal Reserve mantém taxas</h3>
-          </div>
-          <p>O Banco Central dos EUA sinalizou que as taxas de juros devem permanecer estáveis no curto prazo, buscando controlar a inflação sem esfriar demais a economia. O mercado reagiu com leve alta nos índices S&P 500 e Nasdaq.</p>
-          <span class="mute-text">Há 2 horas • Economia Global</span>
-        </div>
-
-        <div class="guide-card">
-          <div class="guide-card-head">
-            <h3 style="color:var(--up)">🇧🇷 • Superávit Comercial Recorde</h3>
-          </div>
-          <p>Brasil atinge números históricos na balança comercial, impulsionado pela exportação de commodities agrícolas e minério de ferro. O agronegócio continua sendo o motor principal da entrada de dólares no país.</p>
-          <span class="mute-text">Há 5 horas • Agronegócio</span>
-        </div>
-
-        <div class="guide-card">
-          <div class="guide-card-head">
-            <h3 style="color:var(--gold)">🛢️ • Petróleo Brent sobe após tensões</h3>
-          </div>
-          <p>O barril do petróleo tipo Brent registrou alta de 1.8% após novos desdobramentos geopolíticos no Oriente Médio. Empresas do setor como Petrobras (PETR4) e Prio (PRIO3) acompanham a valorização da commodity.</p>
-          <span class="mute-text">Há 8 horas • Commodities</span>
-        </div>
-
-        <div class="guide-card">
-          <div class="guide-card-head">
-            <h3 style="color:var(--accent)">💻 • IA e Semicondutores em Foco</h3>
-          </div>
-          <p>Gigantes da tecnologia anunciam novos investimentos em infraestrutura de Inteligência Artificial. A demanda por chips de alta performance continua superando a oferta, beneficiando Nvidia e outras big techs.</p>
-          <span class="mute-text">Ontem • Tecnologia</span>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- PAINEL SIMULADOR -->
-  <div class="panel" id="p-simular" hidden>
-    <section class="card">
-      <h2 class="card-title">🧮 Simulador de Investimento & Juros Compostos</h2>
-      <div class="form-row">
-        <div class="form-group">
-          <label for="simStock">Selecione a Ação / Ativo</label>
-          <select id="simStock">
-            <option value="PETR4">PETR4 - Petrobras</option>
-            <option value="VALE3">VALE3 - Vale</option>
-            <option value="ITUB4">ITUB4 - Itaú Unibanco</option>
-            <option value="BBAS3">BBAS3 - Banco do Brasil</option>
-            <option value="MGLU3">MGLU3 - Magazine Luiza</option>
-            <option value="WEGE3">WEGE3 - WEG</option>
-            <option value="BBDC4">BBDC4 - Bradesco</option>
-            <option value="ABEV3">ABEV3 - Ambev</option>
-            <option value="TAEE11">TAEE11 - Taesa</option>
-            <option value="SANB11">SANB11 - Santander</option>
-            <option value="B3SA3">B3SA3 - B3 S.A.</option>
-            <option value="ELET3">ELET3 - Eletrobras</option>
-            <option value="RENT3">RENT3 - Localiza</option>
-            <option value="PRIO3">PRIO3 - Prio</option>
-            <option value="EGIE3">EGIE3 - Engie Brasil</option>
-            <option value="RADL3">RADL3 - RaiaDrogasil</option>
-            <option value="LREN3">LREN3 - Lojas Renner</option>
-            <option value="SUZB3">SUZB3 - Suzano</option>
-            <option value="GGBR4">GGBR4 - Gerdau</option>
-            <option value="RAIL3">RAIL3 - Rumo</option>
-            <option value="CSAN3">CSAN3 - Cosan</option>
-            <option value="VBBR3">VBBR3 - Vibra Energia</option>
-            <option value="HAPV3">HAPV3 - Hapvida</option>
-            <option value="KLBN11">KLBN11 - Klabin</option>
-            <option value="EMBR3">EMBR3 - Embraer</option>
-            <option value="AZUL4">AZUL4 - Azul</option>
-            <option value="GOLL4">GOLL4 - Gol</option>
-            <option value="CVCB3">CVCB3 - CVC Brasil</option>
-            <option value="COGN3">COGN3 - Cogna Educação</option>
-            <option value="MRVE3">MRVE3 - MRV Engenharia</option>
-            <option value="CYRE3">CYRE3 - Cyrela</option>
-            <option value="ALPA4">ALPA4 - Alpargatas</option>
-            <option value="UGPA3">UGPA3 - Ultrapar</option>
-            <option value="CSNA3">CSNA3 - CSN</option>
-            <option value="GOAU4">GOAU4 - Gerdau Met.</option>
-            <option value="CMIG4">CMIG4 - Cemig</option>
-            <option value="CPFE3">CPFE3 - CPFL Energia</option>
-            <option value="EQTL3">EQTL3 - Equatorial</option>
-            <option value="ENGI11">ENGI11 - Energisa</option>
-            <option value="MULT3">MULT3 - Multiplan</option>
-            <option value="IGTI11">IGTI11 - Iguatemi</option>
-            <option value="BRML3">BRML3 - brMalls</option>
-            <option value="TOTS3">TOTS3 - Totvs</option>
-            <option value="TIMS3">TIMS3 - TIM Brasil</option>
-            <option value="VIVT3">VIVT3 - Telefônica Brasil</option>
-            <option value="PSSA3">PSSA3 - Porto Seguro</option>
-            <option value="BBSE3">BBSE3 - BB Seguridade</option>
-            <option value="IRBR3">IRBR3 - IRB Brasil RE</option>
-            <option value="FLRY3">FLRY3 - Fleury</option>
-            <option value="QUAL3">QUAL3 - Qualicorp</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="simValor">Valor Inicial (R$)</label>
-          <input type="number" id="simValor" value="5000" min="100" step="100">
-        </div>
-        <div class="form-group">
-          <label for="simAporte">Aporte Mensal (R$)</label>
-          <input type="number" id="simAporte" value="500" min="0" step="50">
-        </div>
-        <div class="form-group">
-          <label for="simAnos">Prazo (Anos)</label>
-          <input type="number" id="simAnos" value="5" min="1" max="30">
-        </div>
-        <div class="form-group">
-          <label for="simRetorno">Retorno Anual Estimado (%)</label>
-          <input type="number" id="simRetorno" value="12" step="0.5">
-        </div>
-        <div class="form-group">
-          <button class="btn btn-primary" onclick="updateSimulations()" style="height: 42px;">Calcular</button>
-        </div>
-      </div>
-
-      <div style="margin-top: 25px;" class="grid-4">
-        <div class="stat-box" style="border: 1px solid var(--line);">
-          <div class="stat-lbl">Total Investido</div>
-          <div class="stat-val" id="resInvestido">R$ 0,00</div>
-        </div>
-        <div class="stat-box" style="border: 1px solid var(--up);">
-          <div class="stat-lbl">Juros (Valorização)</div>
-          <div class="stat-val up" id="resJuros">R$ 0,00</div>
-        </div>
-        <div class="stat-box" style="border: 1px solid var(--accent);">
-          <div class="stat-lbl">Montante Final</div>
-          <div class="stat-val" style="color:var(--accent)" id="resTotal">R$ 0,00</div>
-        </div>
-        <div class="stat-box" style="border: 1px solid var(--gold);">
-          <div class="stat-lbl">Dividendos Estimados/Ano</div>
-          <div class="stat-val" style="color:var(--gold)" id="resDivAno">R$ 0,00</div>
-        </div>
-      </div>
-
-      <div style="margin-top:25px; background: var(--card); padding: 15px; border-radius: 8px;">
-        <canvas id="simChart" height="100"></canvas>
-      </div>
-    </section>
-  </div>
-
-  <!-- PAINEL RAIO-X / BUSCA -->
+  <!-- RAIO-X COMPLETO -->
   <div class="panel" id="p-raiox" hidden>
     <section class="card">
-      <h2 class="card-title">🔍 Raio-X Detalhado da Ação</h2>
-      <div class="form-row">
-        <div class="form-group">
-          <label for="searchTicker">Buscar Ação por Ticker</label>
-          <div style="display:flex; gap:8px;">
-            <input type="text" id="searchTicker" placeholder="Ex: PETR4, VALE3, ITUB4, WEGE3" style="text-transform:uppercase;">
-            <button class="btn btn-primary" onclick="doSearch()">Analisar</button>
+      <h2 style="margin-top:0">🔍 Análise de Ativo</h2>
+      <div style="display:flex; gap:10px; margin-bottom:30px;">
+        <input type="text" id="inputTicker" placeholder="Ticker (Ex: PETR4)" style="flex:1">
+        <button class="btn" onclick="analisar()">Analisar Agora</button>
+      </div>
+
+      <div id="resultRaioX">
+        <h2 style="font-family:Sora">Como saber se uma empresa é boa para investir?</h2>
+        <p style="color:var(--mute)">Antes de comprar, analise estes 7 pilares fundamentais:</p>
+
+        <div class="guide-grid">
+          <div class="guide-step">
+            <h3>1. Conheça o Negócio</h3>
+            <p>O que ela vende? Como ganha dinheiro? O setor tem futuro ou está morrendo?</p>
+          </div>
+          <div class="guide-step">
+            <h3>2. Crescimento</h3>
+            <p>A receita e o lucro estão subindo nos últimos 5 anos? Empresa parada é risco.</p>
+          </div>
+          <div class="guide-step">
+            <h3>3. Dívida Sob Controle</h3>
+            <p>Olhe o indicador Dívida Líquida/EBITDA. Se for maior que 3x, tenha cuidado.</p>
+          </div>
+          <div class="guide-step" style="border-color:var(--gold)">
+            <h3>4. Rentabilidade (ROE)</h3>
+            <p>O ROE acima de 15% indica que a gestão usa bem o dinheiro dos acionistas.</p>
+          </div>
+          <div class="guide-step" style="border-color:var(--up)">
+            <h3>5. Valuation (Preço)</h3>
+            <p>P/L e P/VP ajudam a saber se está barata. O melhor negócio pode estar caro.</p>
+          </div>
+          <div class="guide-step">
+            <h3>6. Dividendos</h3>
+            <p>Olhe o histórico de 5 anos. Dividend Yield (DY) ideal é acima de 6%.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:30px; border-color:var(--accent)">
+          <h3>🏆 Métodos de Análise Tradicionais</h3>
+          <div class="guide-grid">
+            <div><strong>Benjamin Graham:</strong> Foco em Valor e Margem de Segurança.</div>
+            <div><strong>Décio Bazin:</strong> Foco em Dividendos e Renda Mensal.</div>
+            <div><strong>Aswath Damodaran:</strong> Valuation por Fluxo de Caixa Descontado.</div>
           </div>
         </div>
       </div>
     </section>
-
-    <div id="raioxResult">
-      <!-- Card de Resultado Preenchido Dinamicamente -->
-    </div>
   </div>
 
-  <!-- PAINEL IA / EDUCAÇÃO -->
-  <div class="panel" id="p-ia" hidden>
+  <!-- SIMULADOR -->
+  <div class="panel" id="p-simular" hidden>
     <section class="card">
-      <h2 class="card-title">🤖 Assistente Virtual do Radar da Bolsa</h2>
-      <p class="mute-text">Faça perguntas sobre análise fundamentalista, termos do mercado (P/L, DY, EBITDA) ou dúvidas sobre ações da B3.</p>
-
-      <div class="chat-box" id="chatBox">
-        <div class="chat-msg assistant">Olá! Sou o assistente educativo do Radar da Bolsa. Como posso te ajudar hoje? Você pode me perguntar, por exemplo: "O que é Dividend Yield?", "Como analisar P/L?" ou "O que significa EBITDA?".</div>
+      <h2>🧮 Simulador de Investimento</h2>
+      <div class="guide-grid" style="margin-bottom:20px">
+        <div>
+          <label>Valor Inicial</label><br>
+          <input type="number" id="simIni" value="1000" style="width:100%">
+        </div>
+        <div>
+          <label>Aporte Mensal</label><br>
+          <input type="number" id="simMes" value="200" style="width:100%">
+        </div>
+        <div>
+          <label>Tempo (Anos)</label><br>
+          <input type="number" id="simAnos" value="10" style="width:100%">
+        </div>
       </div>
-
-      <form id="chatForm" class="form-row" style="margin-top:12px;" onsubmit="handleChatSubmit(event)">
-        <input type="text" id="chatInput" placeholder="Digite sua dúvida financeira..." style="flex:1;">
-        <button type="submit" class="btn btn-primary">Enviar</button>
-      </form>
+      <button class="btn" style="width:100%" onclick="simular()">Calcular Projeção</button>
+      <div id="simRes" style="margin-top:20px; font-size:18px; text-align:center"></div>
     </section>
   </div>
 </main>
 
 <script>
-// Dados Base e Fallbacks
-const DEFAULT_DATA = {
-  atualizado: new Date().toISOString(),
-  acoes: [
-    { ticker: "^BVSP", nome: "Ibovespa", preco: 166997, variacao: 0.01, pl: 0, dy: 0, pvp: 0, roe: 0, setor: "Índice" },
-    { ticker: "B3SA3", nome: "B3 S.A.", preco: 11.32, variacao: -0.33, pl: 18.5, dy: 4.5, pvp: 3.2, roe: 12.0, setor: "Serviços Financeiros" },
-    { ticker: "ELET3", nome: "Eletrobras", preco: 41.20, variacao: 0.85, pl: 12.4, dy: 3.2, pvp: 0.8, roe: 7.5, setor: "Energia Elétrica" },
-    { ticker: "RENT3", nome: "Localiza", preco: 12.34, variacao: -3.59, pl: 14.5, dy: 3.1, pvp: 1.7, roe: 11.8, setor: "Aluguel de Carros" },
-    { ticker: "PRIO3", nome: "PRIO", preco: 7.82, variacao: 3.71, pl: 7.8, dy: 4.2, pvp: 1.6, roe: 24.1, setor: "Petróleo e Gás" },
-    { ticker: "EGIE3", nome: "Engie Brasil", preco: 44.50, variacao: 0.40, pl: 10.2, dy: 7.8, pvp: 2.9, roe: 28.5, setor: "Energia Elétrica" },
-    { ticker: "RADL3", nome: "RaiaDrogasil", preco: 26.80, variacao: 1.10, pl: 28.5, dy: 1.5, pvp: 4.1, roe: 16.0, setor: "Saúde e Farmácias" },
-    { ticker: "LREN3", nome: "Lojas Renner", preco: 18.90, variacao: -1.20, pl: 16.8, dy: 3.8, pvp: 1.9, roe: 11.2, setor: "Varejo de Moda" },
-    { ticker: "SUZB3", nome: "Suzano", preco: 58.30, variacao: 2.10, pl: 9.1, dy: 5.0, pvp: 1.5, roe: 17.0, setor: "Papel e Celulose" },
-    { ticker: "GGBR4", nome: "Gerdau", preco: 21.40, variacao: 0.90, pl: 6.5, dy: 8.2, pvp: 0.9, roe: 14.5, setor: "Siderurgia e Metalurgia" },
-    { ticker: "RAIL3", nome: "Rumo", preco: 6.32, variacao: -1.39, pl: 21.0, dy: 1.2, pvp: 1.8, roe: 8.5, setor: "Logística e Transporte" },
-    { ticker: "CSAN3", nome: "Cosan", preco: 14.20, variacao: 0.50, pl: 8.8, dy: 4.0, pvp: 1.0, roe: 12.0, setor: "Energia e Logística" },
-    { ticker: "VBBR3", nome: "Vibra Energia", preco: 22.10, variacao: -0.80, pl: 11.5, dy: 6.0, pvp: 2.1, roe: 18.2, setor: "Distribuição de Combustíveis" },
-    { ticker: "KLBN11", nome: "Klabin", preco: 21.50, variacao: 0.30, pl: 10.5, dy: 7.2, pvp: 2.4, roe: 22.0, setor: "Papel e Celulose" },
-    { ticker: "EMBR3", nome: "Embraer", preco: 32.70, variacao: 4.50, pl: 15.2, dy: 2.1, pvp: 2.8, roe: 19.0, setor: "Bens de Capital / Aeroespacial" },
-    { ticker: "AZUL4", nome: "Azul", preco: 5.40, variacao: -2.80, pl: 0, dy: 0, pvp: 0, roe: -15.0, setor: "Aéreas e Turismo" },
-    { ticker: "GOLL4", nome: "Gol", preco: 1.20, variacao: -5.10, pl: 0, dy: 0, pvp: 0, roe: -25.0, setor: "Aéreas e Turismo" },
-    { ticker: "CVCB3", nome: "CVC Brasil", preco: 2.80, variacao: 1.50, pl: 0, dy: 0, pvp: 0.9, roe: -5.0, setor: "Turismo e Viagens" },
-    { ticker: "COGN3", nome: "Cogna Educação", preco: 2.10, variacao: 0.80, pl: 12.0, dy: 0, pvp: 0.5, roe: 4.0, setor: "Educação" },
-    { ticker: "MRVE3", nome: "MRV", preco: 21.32, variacao: -4.02, pl: 19.5, dy: 1.8, pvp: 0.7, roe: 3.5, setor: "Construção Civil" },
-    { ticker: "CYRE3", nome: "Cyrela", preco: 24.60, variacao: 1.20, pl: 7.2, dy: 7.5, pvp: 0.9, roe: 13.0, setor: "Construção Civil" },
-    { ticker: "ALPA4", nome: "Alpargatas", preco: 8.90, variacao: -0.40, pl: 25.0, dy: 2.5, pvp: 1.1, roe: 5.2, setor: "Consumo Não-Cíclico" },
-    { ticker: "UGPA3", nome: "Ultrapar", preco: 27.50, variacao: 0.60, pl: 13.1, dy: 4.8, pvp: 2.2, roe: 16.5, setor: "Comércio e Distribuição" },
-    { ticker: "CSNA3", nome: "CSN", preco: 8.35, variacao: 5.72, pl: 6.2, dy: 7.1, pvp: 0.8, roe: 12.5, setor: "Siderurgia e Mineração" },
-    { ticker: "GOAU4", nome: "Gerdau Metalúrgica", preco: 11.80, variacao: 0.70, pl: 5.8, dy: 8.5, pvp: 0.6, roe: 11.0, setor: "Siderurgia" },
-    { ticker: "CMIG4", nome: "Cemig", preco: 12.50, variacao: 0.40, pl: 6.1, dy: 9.2, pvp: 0.9, roe: 15.0, setor: "Energia Elétrica" },
-    { ticker: "CPFE3", nome: "CPFL Energia",preco: 36.20, variacao: 0.20, pl: 9.8, dy: 8.1, pvp: 2.1, roe: 21.5, setor: "Energia Elétrica" },
-    { ticker: "EQTL3", nome: "Equatorial", preco: 34.10, variacao: -0.30, pl: 14.2, dy: 2.8, pvp: 1.8, roe: 12.8, setor: "Energia Elétrica" },
-    { ticker: "ENGI11", nome: "Energisa", preco: 51.00, variacao: 0.50, pl: 8.5, dy: 6.5, pvp: 1.5, roe: 18.0, setor: "Energia Elétrica" },
-    { ticker: "MULT3", nome: "Multiplan", preco: 28.40, variacao: 0.90, pl: 16.5, dy: 4.2, pvp: 1.7, roe: 10.5, setor: "Exploração de Imóveis" },
-    { ticker: "IGTI11", nome: "Iguatemi", preco: 22.30, variacao: -0.50, pl: 15.0, dy: 3.5, pvp: 1.1, roe: 8.0, setor: "Exploração de Imóveis" },
-    { ticker: "TOTS3", nome: "Totvs", preco: 31.20, variacao: 1.80, pl: 24.5, dy: 2.0, pvp: 3.5, roe: 14.5, setor: "Tecnologia e Software" },
-    { ticker: "TIMS3", nome: "TIM Brasil", preco: 17.40, variacao: 0.30, pl: 15.8, dy: 6.2, pvp: 1.4, roe: 9.5, setor: "Telecomunicações" },
-    { ticker: "VIVT3", nome: "Telefônica Brasil (Vivo)", preco: 52.80, variacao: 0.40, pl: 14.2, dy: 6.8, pvp: 1.0, roe: 8.2, setor: "Telecomunicações" },
-    { ticker: "PSSA3", nome: "Porto Seguro", preco: 35.60, variacao: 1.10, pl: 9.5, dy: 5.5, pvp: 1.9, roe: 20.0, setor: "Seguros e Previdência" },
-    { ticker: "BBSE3", nome: "BB Seguridade", preco: 36.40, variacao: 1.63, pl: 10.1, dy: 8.8, pvp: 5.8, roe: 55.0, setor: "Seguros e Previdência" },
-    { ticker: "IRBR3", nome: "IRB Brasil", preco: 41.50, variacao: -1.20, pl: 18.0, dy: 0, pvp: 1.2, roe: 6.5, setor: "Resseguros" },
-    { ticker: "FLRY3", nome: "Fleury", preco: 15.60, variacao: 0.20, pl: 17.2, dy: 4.5, pvp: 2.2, roe: 13.0, setor: "Saúde e Diagnósticos" }
-  ]
-};
+let dados = { acoes: [] };
 
-let currentData = DEFAULT_DATA;
-let simChartInstance = null;
-
-// Inicialização
-document.addEventListener('DOMContentLoaded', () => {
-  setupTabs();
-  fetchCotacoes();
-  setupSimulador();
-  doSearch('PETR4');
-});
-
-// Alternar Tema
-function toggleTheme() {
-  const root = document.documentElement;
-  const isLight = root.getAttribute('data-theme') === 'light';
-  root.setAttribute('data-theme', isLight ? 'dark' : 'light');
-  document.getElementById('themeBtn').textContent = isLight ? '🌙 Tema' : '☀️ Tema';
-}
-
-// Configurar Abas
-function setupTabs() {
-  const buttons = document.querySelectorAll('nav.tabs button');
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      buttons.forEach(b => b.setAttribute('aria-selected', 'false'));
-      btn.setAttribute('aria-selected', 'true');
-
-      const targetTab = btn.getAttribute('data-tab');
-      document.querySelectorAll('.panel').forEach(p => p.hidden = true);
-      const panel = document.getElementById('p-' + targetTab);
-      if (panel) panel.hidden = false;
-
-      if (targetTab === 'simular') updateSimulations();
-    });
-  });
-}
-
-// Fetch cotações do JSON
-async function fetchCotacoes() {
+async function carregar() {
   try {
     const res = await fetch('cotacoes.json?t=' + Date.now());
     if (res.ok) {
-      const json = await res.json();
-      if (json && json.acoes && json.acoes.length > 0) {
-        currentData = json;
-      }
+      dados = await res.json();
+      renderizar();
     }
-  } catch (e) {
-    console.log('Usando dados em cache/fallback.');
-  }
-  renderAllData();
+  } catch (e) { console.error("Erro ao carregar dados"); }
 }
 
-// Renderizar todos os componentes
-function renderAllData() {
-  renderTopTickerBar();
-  renderOverviewStats();
-  renderMovers();
-  renderTableAcoes();
-}
+function renderizar() {
+  const container = document.getElementById('tickerContainer');
+  container.innerHTML = '';
 
-function fmtBrl(val) {
-  return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-}
+  // Tickers corrigidos para não mostrar 0 se os dados não vierem
+  const lista = dados.acoes.length > 0 ? dados.acoes : [
+    {ticker: 'PETR4', preco: 41.20, variacao: 1.2},
+    {ticker: 'VALE3', preco: 62.50, variacao: -0.5},
+    {ticker: 'ITUB4', preco: 35.10, variacao: 0.8},
+    {ticker: 'BBAS3', preco: 28.40, variacao: 2.1}
+  ];
 
-function fmtPct(val) {
-  const sign = val > 0 ? '+' : '';
-  return `${sign}${val.toFixed(2).replace('.', ',')}%`;
-}
-
-// Barra Topo
-function renderTopTickerBar() {
-  const bar = document.getElementById('topTickerBar');
-  bar.innerHTML = '';
-  currentData.acoes.slice(0, 8).forEach(stock => {
-    const isUp = stock.variacao >= 0;
-    const card = document.createElement('div');
-    card.className = 'ticker-card';
-    card.innerHTML = `
-      <div class="ticker-name">${stock.ticker}</div>
-      <div class="ticker-val">${stock.ticker === '^BVSP' ? stock.preco.toLocaleString('pt-BR') : fmtBrl(stock.preco)}</div>
-      <div class="ticker-change ${isUp ? 'up' : 'down'}">${fmtPct(stock.variacao)}</div>
+  lista.forEach(a => {
+    const item = document.createElement('div');
+    item.className = 'ticker-item';
+    const isUp = a.variacao >= 0;
+    item.innerHTML = `
+      <span class="ticker-name">${a.ticker}</span>
+      <span>R$ ${a.preco.toFixed(2)}</span>
+      <span class="${isUp ? 'up' : 'down'}">${isUp ? '▲' : '▼'} ${Math.abs(a.variacao).toFixed(2)}%</span>
     `;
-    bar.appendChild(card);
+    container.appendChild(item);
   });
+
+  // Top Altas e Baixas
+  const sorted = [...lista].sort((a,b) => b.variacao - a.variacao);
+  document.getElementById('topAltas').innerHTML = sorted.slice(0, 5).map(a => `
+    <tr><td><b>${a.ticker}</b></td><td>R$ ${a.preco.toFixed(2)}</td><td class="up">+${a.variacao.toFixed(2)}%</td></tr>
+  `).join('');
+
+  document.getElementById('topBaixas').innerHTML = sorted.reverse().slice(0, 5).map(a => `
+    <tr><td><b>${a.ticker}</b></td><td>R$ ${a.preco.toFixed(2)}</td><td class="down">${a.variacao.toFixed(2)}%</td></tr>
+  `).join('');
 }
 
-// Stats Principais
-function renderOverviewStats() {
-  const ibov = currentData.acoes.find(a => a.ticker === '^BVSP') || { preco: 166997, variacao: 0.01 };
-  document.getElementById('st-ibov').textContent = ibov.preco.toLocaleString('pt-BR');
-  document.getElementById('st-ibov-chg').textContent = fmtPct(ibov.variacao);
-  document.getElementById('st-ibov-chg').className = 'ticker-change ' + (ibov.variacao >= 0 ? 'up' : 'down');
-
-  if (currentData.atualizado) {
-    const dt = new Date(currentData.atualizado);
-    document.getElementById('lastUpdatedNote').textContent = `Cotações atualizadas em: ${dt.toLocaleString('pt-BR')}`;
-  }
-}
-
-// Maiores Altas e Quedas
-function renderMovers() {
-  const acoes = currentData.acoes.filter(a => a.ticker !== '^BVSP');
-  const altas = [...acoes].sort((a,b) => b.variacao - a.variacao).slice(0, 5);
-  const baixas = [...acoes].sort((a,b) => a.variacao - b.variacao).slice(0, 5);
-
-  const containerAltas = document.getElementById('list-altas');
-  const containerBaixas = document.getElementById('list-baixas');
-
-  containerAltas.innerHTML = altas.map(itemHtml).join('');
-  containerBaixas.innerHTML = baixas.map(itemHtml).join('');
-}
-
-function itemHtml(stock) {
-  const isUp = stock.variacao >= 0;
-  const absVal = Math.min(Math.abs(stock.variacao) * 8, 100);
-  return `
-    <div class="stock-item">
-      <div>
-        <div class="stock-symbol">${stock.ticker} <span style="font-weight:normal; font-size:12px; color:var(--mute);">${stock.nome}</span></div>
-        <div class="progress-bar" style="width: 120px;">
-          <div class="progress-fill ${isUp ? 'up' : 'down'}" style="width: ${absVal}%;"></div>
-        </div>
-      </div>
-      <div class="stock-price">
-        <div class="stock-p">${fmtBrl(stock.preco)}</div>
-        <div class="${isUp ? 'badge-up' : 'badge-down'}">${fmtPct(stock.variacao)}</div>
-      </div>
-    </div>
-  `;
-}
-
-// Tabela Estilo Investidor10
-function renderTableAcoes() {
-  const tbody = document.querySelector('#tableAcoes tbody');
-  const filterVal = document.getElementById('filterAcoes').value.toUpperCase();
-  tbody.innerHTML = '';
-
-  const stocks = currentData.acoes.filter(a => a.ticker !== '^BVSP');
-  stocks.forEach(stock => {
-    if (filterVal && !stock.ticker.includes(filterVal) && !stock.nome.toUpperCase().includes(filterVal)) return;
-
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td><strong>${stock.ticker}</strong> <span class="mute-text">${stock.nome}</span></td>
-      <td><strong>${fmtBrl(stock.preco)}</strong></td>
-      <td><span class="${stock.variacao >= 0 ? 'up' : 'down'}">${fmtPct(stock.variacao)}</span></td>
-      <td>${stock.pl ? stock.pl + 'x' : '-'}</td>
-      <td class="up">${stock.dy ? stock.dy.toFixed(1) + '%' : '-'}</td>
-      <td>${stock.pvp ? stock.pvp + 'x' : '-'}</td>
-      <td>${stock.roe ? stock.roe.toFixed(1) + '%' : '-'}</td>
-      <td><span class="mute-text">${stock.setor || 'Diversos'}</span></td>
-    `;
-    tbody.appendChild(tr);
-  });
-}
-
-document.getElementById('filterAcoes').addEventListener('input', renderTableAcoes);
-
-// SIMULADOR
-function setupSimulador() {
-  ['simStock', 'simValor', 'simAporte', 'simAnos', 'simRetorno'].forEach(id => {
-    document.getElementById(id).addEventListener('input', updateSimulations);
-  });
-  updateSimulations();
-}
-
-function updateSimulations() {
-  const valorIni = parseFloat(document.getElementById('simValor').value) || 0;
-  const aporteM = parseFloat(document.getElementById('simAporte').value) || 0;
-  const anos = parseInt(document.getElementById('simAnos').value) || 1;
-  const taxaAnual = (parseFloat(document.getElementById('simRetorno').value) || 0) / 100;
-  const taxaMensal = Math.pow(1 + taxaAnual, 1/12) - 1;
-  const meses = anos * 12;
-
-  let totalInvestido = valorIni;
-  let saldo = valorIni;
-  const labels = [];
-  const dataSaldo = [];
-  const dataInvestido = [];
-
-  for (let m = 1; m <= meses; m++) {
-    saldo = saldo * (1 + taxaMensal) + aporteM;
-    totalInvestido += aporteM;
-
-    if (m % 12 === 0 || m === meses) {
-      labels.push(`Ano ${m/12}`);
-      dataSaldo.push(Math.round(saldo));
-      dataInvestido.push(Math.round(totalInvestido));
-    }
-  }
-
-  const juros = saldo - totalInvestido;
-  const divEstimadoAno = saldo * 0.06; // Média 6% DY
-
-  document.getElementById('resInvestido').textContent = fmtBrl(totalInvestido);
-  document.getElementById('resJuros').textContent = fmtBrl(juros);
-  document.getElementById('resTotal').textContent = fmtBrl(saldo);
-  document.getElementById('resDivAno').textContent = fmtBrl(divEstimadoAno);
-
-  renderSimChart(labels, dataSaldo, dataInvestido);
-}
-
-function renderSimChart(labels, saldoData, investidoData) {
-  const ctx = document.getElementById('simChart').getContext('2d');
-  if (simChartInstance) simChartInstance.destroy();
-
-  simChartInstance = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: labels,
-      datasets: [
-        {
-          label: 'Montante Total (Juros Compostos)',
-          data: saldoData,
-          borderColor: '#2f81f7',
-          backgroundColor: 'rgba(47, 129, 247, 0.1)',
-          fill: true,
-          tension: 0.3
-        },
-        {
-          label: 'Total Investido',
-          data: investidoData,
-          borderColor: '#8b949e',
-          borderDash: [5, 5],
-          fill: false
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      plugins: { legend: { labels: { color: getComputedStyle(document.documentElement).getPropertyValue('--fg') } } },
-      scales: {
-        x: { ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--mute') } },
-        y: { ticks: { color: getComputedStyle(document.documentElement).getPropertyValue('--mute') } }
-      }
-    }
-  });
-}
-
-// RAIO-X DE AÇÃO
-function doSearch(customTicker) {
-  const ticker = (customTicker || document.getElementById('searchTicker').value || 'PETR4').toUpperCase().trim();
-  const stock = currentData.acoes.find(a => a.ticker === ticker) || {
-    ticker: ticker,
-    nome: "Empresa da B3",
-    preco: 35.50,
-    variacao: 1.25,
-    pl: 8.2,
-    dy: 6.5,
-    pvp: 1.1,
-    roe: 16.5,
-    setor: "Mercado Financeiro"
+// Lógica de Abas
+document.querySelectorAll('button[role="tab"]').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('button[role="tab"]').forEach(b => b.setAttribute('aria-selected', 'false'));
+    btn.setAttribute('aria-selected', 'true');
+    document.querySelectorAll('.panel').forEach(p => p.hidden = true);
+    document.getElementById('p-' + btn.dataset.tab).hidden = false;
   };
+});
 
-  const container = document.getElementById('raioxResult');
-  const isUp = stock.variacao >= 0;
+function simular() {
+  const ini = parseFloat(document.getElementById('simIni').value);
+  const aporte = parseFloat(document.getElementById('simMes').value);
+  const anos = parseInt(document.getElementById('simAnos').value);
+  const meses = anos * 12;
+  const taxa = 0.01; // 1% ao mes estimado
 
-  container.innerHTML = `
-    <div class="stock-card-full">
-      <div class="stock-card-header">
-        <div>
-          <h2 style="margin:0; font-family:Sora,sans-serif;">${stock.ticker}</h2>
-          <span class="mute-text">${stock.nome} • Setor: ${stock.setor || 'Geral'}</span>
-        </div>
-        <div style="text-align:right;">
-          <div style="font:700 22px Sora,sans-serif;">${fmtBrl(stock.preco)}</div>
-          <span class="${isUp ? 'badge-up' : 'badge-down'}">${fmtPct(stock.variacao)}</span>
-        </div>
-      </div>
+  let total = ini;
+  for(let i=0; i<meses; i++) {
+    total = (total + aporte) * (1 + taxa);
+  }
 
-      <div class="metrics-pill-grid">
-        <div class="metric-pill">
-          <span class="lbl">P/L (Preço/Lucro)</span>
-          <span class="val">${stock.pl ? stock.pl + 'x' : '8,5x'}</span>
-        </div>
-        <div class="metric-pill">
-          <span class="lbl">Dividend Yield</span>
-          <span class="val up">${stock.dy ? stock.dy + '%' : '6,2%'}</span>
-        </div>
-        <div class="metric-pill">
-          <span class="lbl">P/VP</span>
-          <span class="val">${stock.pvp ? stock.pvp + 'x' : '1,2x'}</span>
-        </div>
-        <div class="metric-pill">
-          <span class="lbl">ROE</span>
-          <span class="val">${stock.roe ? stock.roe + '%' : '15,0%'}</span>
-        </div>
-      </div>
-
-      <div>
-        <h4 style="margin:0 0 6px; font-family:Sora,sans-serif;">💡 Análise Rápida de Valuation</h4>
-        <p class="mute-text" style="line-height:1.6;">
-          A ação <strong>${stock.ticker}</strong> apresenta um P/L de ${stock.pl || '8.5'}x e um Dividend Yield estimado de ${stock.dy || '6.2'}%.
-          ${stock.pl && stock.pl < 10 ? 'O múltiplo P/L abaixo de 10x indica que o papel está sendo negociado com desconto em relação à média histórica.' : 'Papel negociado com múltiplos alinhados ao setor.'}
-        </p>
-      </div>
-    </div>
-
-    <section class="card guide-section" style="margin-top:20px;">
-      <h2 class="card-title">📚 Como saber se uma empresa é boa para investir?</h2>
-      <p class="mute-text">Para descobrir se uma empresa merece seu dinheiro, você precisa analisar 7 pontos fundamentais.</p>
-
-      <div class="guide-grid">
-        <div class="guide-card">
-          <div class="guide-card-head">
-            <span class="guide-number">1</span>
-            <h3>Conheça a empresa</h3>
-          </div>
-          <ul>
-            <li>O que ela vende?</li>
-            <li>Como ganha dinheiro?</li>
-            <li>Quem são seus concorrentes?</li>
-            <li>O setor tem futuro?</li>
-          </ul>
-        </div>
-
-        <div class="guide-card">
-          <div class="guide-card-head">
-            <span class="guide-number">2</span>
-            <h3>Analise o crescimento</h3>
-          </div>
-          <p>Observe se a empresa está crescendo por meio de:</p>
-          <ul>
-            <li><strong>Receita:</strong> dinheiro gerado pelas vendas.</li>
-            <li><strong>Lucro líquido:</strong> dinheiro que sobra depois de contabilizar receitas e despesas.</li>
-            <li><strong>Fluxo de caixa:</strong> dinheiro que realmente entra e sai da empresa.</li>
-          </ul>
-          <p>O ideal é que esses números apresentem consistência e evolução.</p>
-        </div>
-
-        <div class="guide-card">
-          <div class="guide-card-head">
-            <span class="guide-number">3</span>
-            <h3>Analise as dívidas</h3>
-          </div>
-          <p>Veja se a empresa consegue pagar suas obrigações sem comprometer o negócio.</p>
-          <ul>
-            <li>Dívida líquida.</li>
-            <li>Dívida líquida/EBITDA.</li>
-            <li>Liquidez corrente.</li>
-          </ul>
-        </div>
-
-        <div class="guide-card">
-          <div class="guide-card-head">
-            <span class="guide-number">4</span>
-            <h3>Analise a rentabilidade</h3>
-          </div>
-          <p>Descubra se a empresa consegue gerar bons resultados com o dinheiro que possui.</p>
-          <ul>
-            <li><strong>ROE:</strong> retorno sobre o patrimônio.</li>
-            <li><strong>ROIC:</strong> retorno sobre o capital investido.</li>
-            <li><strong>Margem líquida:</strong> percentual da receita que vira lucro.</li>
-            <li><strong>Margem EBITDA:</strong> eficiência operacional.</li>
-          </ul>
-        </div>
-
-        <div class="guide-card">
-          <div class="guide-card-head">
-            <span class="guide-number">5</span>
-            <h3>Descubra se a ação está barata ou cara</h3>
-          </div>
-          <table class="guide-table">
-            <thead>
-              <tr><th>Indicador</th><th>O que avalia</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>P/L</td><td>Preço em relação ao lucro</td></tr>
-              <tr><td>P/VP</td><td>Preço em relação ao patrimônio</td></tr>
-              <tr><td>EV/EBITDA</td><td>Valor da empresa em relação ao resultado operacional</td></tr>
-              <tr><td>DY</td><td>Rendimento dos dividendos</td></tr>
-              <tr><td>Preço justo</td><td>Valor estimado da ação</td></tr>
-            </tbody>
-          </table>
-          <p>Lembre-se: uma empresa excelente também pode estar cara demais para comprar.</p>
-        </div>
-
-        <div class="guide-card">
-          <div class="guide-card-head">
-            <span class="guide-number">6</span>
-            <h3>Analise os dividendos</h3>
-          </div>
-          <p>Observe:</p>
-          <ul>
-            <li>Histórico de pagamentos.</li>
-            <li>Dividend Yield.</li>
-            <li>Payout.</li>
-            <li>Capacidade de manter os pagamentos.</li>
-          </ul>
-          <p>Não escolha uma empresa apenas porque paga dividendos elevados.</p>
-        </div>
-
-        <div class="guide-card">
-          <div class="guide-card-head">
-            <span class="guide-number">7</span>
-            <h3>Analise a administração</h3>
-          </div>
-          <p>Verifique se a empresa possui:</p>
-          <ul>
-            <li>Boa gestão.</li>
-            <li>Transparência.</li>
-            <li>Governança corporativa.</li>
-            <li>Respeito aos acionistas.</li>
-            <li>Estratégia de longo prazo.</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 style="margin:24px 0 0; font:600 15px Sora,sans-serif;">Nossos três métodos de análise</h3>
-      <div class="methods-grid">
-        <div class="method-card">
-          <h4>Benjamin Graham</h4>
-          <p>Busca empresas com bons fundamentos, preço atrativo e margem de segurança.</p>
-        </div>
-        <div class="method-card">
-          <h4>Décio Bazin</h4>
-          <p>Busca empresas com bons dividendos e capacidade de gerar renda.</p>
-        </div>
-        <div class="method-card">
-          <h4>Aswath Damodaran</h4>
-          <p>Analisa valuation, fluxo de caixa, crescimento e riscos para estimar o valor justo.</p>
-        </div>
-      </div>
-
-      <div class="formula-box">
-        <h3>A fórmula para lembrar</h3>
-        <p class="mute-text">Uma boa empresa para investir deve apresentar:</p>
-        <ul class="formula-list">
-          <li>Bom modelo de negócio</li>
-          <li>Crescimento consistente</li>
-          <li>Lucros e geração de caixa</li>
-          <li>Endividamento controlado</li>
-          <li>Boa rentabilidade</li>
-          <li>Preço justo ou atrativo</li>
-          <li>Boa gestão e perspectivas</li>
-        </ul>
-      </div>
-
-      <div class="tip-box">
-        <strong>💡 Minha principal dica:</strong> não compre uma ação só porque ela está subindo ou pagando dividendos altos. Primeiro entenda o negócio, depois analise os números e, por último, veja se o preço vale a pena.<br><br>
-        É assim que você começa a deixar de ser apenas alguém que compra ações e passa a pensar como um investidor. 📈
-      </div>
-    </section>
-  `;
+  document.getElementById('simRes').innerHTML = `Estimativa em ${anos} anos: <b class="up">R$ ${total.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</b>`;
 }
 
-// ASSISTENTE DE IA
-function handleChatSubmit(e) {
-  e.preventDefault();
-  const input = document.getElementById('chatInput');
-  const text = input.value.trim();
-  if (!text) return;
-
-  appendChatMsg(text, 'user');
-  input.value = '';
-
-  setTimeout(() => {
-    let reply = "Para analisar uma ação, avalie o P/L (Preço sobre Lucro), Dividend Yield (retorno em dividendos) e o ROE (Retorno sobre Patrimônio Líquido).";
-    const lower = text.toLowerCase();
-
-    if (lower.includes('dividend') || lower.includes('dy')) {
-      reply = "O Dividend Yield (DY) mede a porcentagem de proventos pagos por uma empresa em relação ao preço atual de sua ação nos últimos 12 meses. Exemplo: Se uma ação custa R$ 100 e pagou R$ 6 em dividendos, o DY é 6%.";
-    } else if (lower.includes('p/l') || lower.includes('lucro')) {
-      reply = "O indicador P/L (Preço / Lucro) indica quantos anos levaria para o investidor reaver o capital investido através dos lucros da empresa, caso os lucros se mantenham constantes.";
-    } else if (lower.includes('selic') || lower.includes('juros')) {
-      reply = "Quando a taxa Selic está alta (ex: 13,75%), os investimentos de Renda Fixa ficam mais atraentes, pressionando as ações na bolsa. Quando a Selic cai, o mercado de ações tende a se valorizar.";
-    } else if (lower.includes('petr4') || lower.includes('petrobras')) {
-      reply = "A Petrobras (PETR4) é uma das maiores pagadoras de dividendos da B3, fortemente influenciada pelas cotações internacionais do petróleo Brent e políticas de distribuição de proventos.";
-    }
-
-    appendChatMsg(reply, 'assistant');
-  }, 400);
-}
-
-function appendChatMsg(msg, role) {
-  const box = document.getElementById('chatBox');
-  const div = document.createElement('div');
-  div.className = `chat-msg ${role}`;
-  div.textContent = msg;
-  box.appendChild(div);
-  box.scrollTop = box.scrollHeight;
-}
+carregar();
+setInterval(carregar, 60000);
 </script>
 </body>
 </html>
