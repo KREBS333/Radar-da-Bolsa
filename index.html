@@ -383,6 +383,149 @@ button.btn-primary:hover { opacity: 0.9; }
   margin-right: 4px;
   box-shadow: 0 0 8px var(--up);
 }
+
+/* Guia Educacional / Raio-X */
+.guide-section { margin-top: 4px; }
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.guide-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.guide-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.guide-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.guide-number {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 12px Sora, sans-serif;
+  border: 1px solid var(--accent);
+}
+.guide-card h3 {
+  margin: 0;
+  font: 600 14px/1.3 Sora, sans-serif;
+  color: var(--fg);
+}
+.guide-card p { margin: 0; color: var(--mute); font-size: 12.5px; line-height: 1.55; }
+.guide-card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--fg);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.guide-card ul li strong { color: var(--fg); }
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.guide-table th, .guide-table td {
+  text-align: left;
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.guide-table th {
+  color: var(--accent);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  background: transparent;
+}
+.guide-table td:first-child { font-weight: 600; white-space: nowrap; }
+
+.methods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.method-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  border-left: 3px solid var(--accent);
+}
+.method-card h4 {
+  margin: 0 0 6px;
+  font: 600 14px Sora, sans-serif;
+}
+.method-card p { margin: 0; color: var(--mute); font-size: 12.5px; line-height: 1.55; }
+
+.formula-box {
+  margin-top: 20px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 16px;
+}
+.formula-box h3 {
+  margin: 0 0 4px;
+  font: 600 14px Sora, sans-serif;
+  color: var(--accent);
+}
+.formula-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+.formula-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.formula-list li::before {
+  content: "✓";
+  color: var(--up);
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.tip-box {
+  margin-top: 16px;
+  border-left: 3px solid var(--gold);
+  background: rgba(210, 153, 34, 0.08);
+  padding: 14px 16px;
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.tip-box strong { color: var(--gold); }
 </style>
 </head>
 <body>
@@ -950,6 +1093,152 @@ function doSearch(customTicker) {
         </p>
       </div>
     </div>
+
+    <section class="card guide-section" style="margin-top:20px;">
+      <h2 class="card-title">📚 Como saber se uma empresa é boa para investir?</h2>
+      <p class="mute-text">Para descobrir se uma empresa merece seu dinheiro, você precisa analisar 7 pontos fundamentais.</p>
+
+      <div class="guide-grid">
+        <div class="guide-card">
+          <div class="guide-card-head">
+            <span class="guide-number">1</span>
+            <h3>Conheça a empresa</h3>
+          </div>
+          <ul>
+            <li>O que ela vende?</li>
+            <li>Como ganha dinheiro?</li>
+            <li>Quem são seus concorrentes?</li>
+            <li>O setor tem futuro?</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-card-head">
+            <span class="guide-number">2</span>
+            <h3>Analise o crescimento</h3>
+          </div>
+          <p>Observe se a empresa está crescendo por meio de:</p>
+          <ul>
+            <li><strong>Receita:</strong> dinheiro gerado pelas vendas.</li>
+            <li><strong>Lucro líquido:</strong> dinheiro que sobra depois de contabilizar receitas e despesas.</li>
+            <li><strong>Fluxo de caixa:</strong> dinheiro que realmente entra e sai da empresa.</li>
+          </ul>
+          <p>O ideal é que esses números apresentem consistência e evolução.</p>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-card-head">
+            <span class="guide-number">3</span>
+            <h3>Analise as dívidas</h3>
+          </div>
+          <p>Veja se a empresa consegue pagar suas obrigações sem comprometer o negócio.</p>
+          <ul>
+            <li>Dívida líquida.</li>
+            <li>Dívida líquida/EBITDA.</li>
+            <li>Liquidez corrente.</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-card-head">
+            <span class="guide-number">4</span>
+            <h3>Analise a rentabilidade</h3>
+          </div>
+          <p>Descubra se a empresa consegue gerar bons resultados com o dinheiro que possui.</p>
+          <ul>
+            <li><strong>ROE:</strong> retorno sobre o patrimônio.</li>
+            <li><strong>ROIC:</strong> retorno sobre o capital investido.</li>
+            <li><strong>Margem líquida:</strong> percentual da receita que vira lucro.</li>
+            <li><strong>Margem EBITDA:</strong> eficiência operacional.</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-card-head">
+            <span class="guide-number">5</span>
+            <h3>Descubra se a ação está barata ou cara</h3>
+          </div>
+          <table class="guide-table">
+            <thead>
+              <tr><th>Indicador</th><th>O que avalia</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>P/L</td><td>Preço em relação ao lucro</td></tr>
+              <tr><td>P/VP</td><td>Preço em relação ao patrimônio</td></tr>
+              <tr><td>EV/EBITDA</td><td>Valor da empresa em relação ao resultado operacional</td></tr>
+              <tr><td>DY</td><td>Rendimento dos dividendos</td></tr>
+              <tr><td>Preço justo</td><td>Valor estimado da ação</td></tr>
+            </tbody>
+          </table>
+          <p>Lembre-se: uma empresa excelente também pode estar cara demais para comprar.</p>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-card-head">
+            <span class="guide-number">6</span>
+            <h3>Analise os dividendos</h3>
+          </div>
+          <p>Observe:</p>
+          <ul>
+            <li>Histórico de pagamentos.</li>
+            <li>Dividend Yield.</li>
+            <li>Payout.</li>
+            <li>Capacidade de manter os pagamentos.</li>
+          </ul>
+          <p>Não escolha uma empresa apenas porque paga dividendos elevados.</p>
+        </div>
+
+        <div class="guide-card">
+          <div class="guide-card-head">
+            <span class="guide-number">7</span>
+            <h3>Analise a administração</h3>
+          </div>
+          <p>Verifique se a empresa possui:</p>
+          <ul>
+            <li>Boa gestão.</li>
+            <li>Transparência.</li>
+            <li>Governança corporativa.</li>
+            <li>Respeito aos acionistas.</li>
+            <li>Estratégia de longo prazo.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin:24px 0 0; font:600 15px Sora,sans-serif;">Nossos três métodos de análise</h3>
+      <div class="methods-grid">
+        <div class="method-card">
+          <h4>Benjamin Graham</h4>
+          <p>Busca empresas com bons fundamentos, preço atrativo e margem de segurança.</p>
+        </div>
+        <div class="method-card">
+          <h4>Décio Bazin</h4>
+          <p>Busca empresas com bons dividendos e capacidade de gerar renda.</p>
+        </div>
+        <div class="method-card">
+          <h4>Aswath Damodaran</h4>
+          <p>Analisa valuation, fluxo de caixa, crescimento e riscos para estimar o valor justo.</p>
+        </div>
+      </div>
+
+      <div class="formula-box">
+        <h3>A fórmula para lembrar</h3>
+        <p class="mute-text">Uma boa empresa para investir deve apresentar:</p>
+        <ul class="formula-list">
+          <li>Bom modelo de negócio</li>
+          <li>Crescimento consistente</li>
+          <li>Lucros e geração de caixa</li>
+          <li>Endividamento controlado</li>
+          <li>Boa rentabilidade</li>
+          <li>Preço justo ou atrativo</li>
+          <li>Boa gestão e perspectivas</li>
+        </ul>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 Minha principal dica:</strong> não compre uma ação só porque ela está subindo ou pagando dividendos altos. Primeiro entenda o negócio, depois analise os números e, por último, veja se o preço vale a pena.<br><br>
+        É assim que você começa a deixar de ser apenas alguém que compra ações e passa a pensar como um investidor. 📈
+      </div>
+    </section>
   `;
 }
 
