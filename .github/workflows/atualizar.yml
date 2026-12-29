@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}  # pega a versao mais nova, nao a do disparo
       - name: Coletar dados
         env:
           BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
@@ -134,5 +136,5 @@ jobs:
           git add cotacoes.json
           git diff --cached --quiet && exit 0
           git commit -m "Mercado atualizado"
-          git pull --rebase
+          git pull --rebase -X theirs  # em conflito, vale a coleta desta execucao
           git push
