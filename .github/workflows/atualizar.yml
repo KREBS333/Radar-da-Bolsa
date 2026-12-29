@@ -1,1 +1,55 @@
-atualizar.yml
+name: Atualizar cotacoes
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # dias uteis, 11h, 13h, 15h e 18h15 de Brasilia (horario em UTC)
+    - cron: "0 14,16,18 * * 1-5"
+    - cron: "15 21 * * 1-5"
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Buscar cotacoes
+        env:
+          BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
+        run: |
+          mkdir site && cp index.html site/
+          cat > buscar.py <<'PY'
+          import json, os, time, urllib.request, urllib.parse
+          from datetime import datetime, timezone
+          acoes = ["^BVSP","MGLU3","PETR4","VALE3","ITUB4","BBDC4","BBAS3","ABEV3","ITSA4"]
+          saida = []
+          for a in acoes:
+              url = "https://brapi.dev/api/v2/stocks/quote?symbols=" + urllib.parse.quote(a)
+              req = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["BRAPI_TOKEN"], "User-Agent": "radar-da-bolsa"})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      d = json.load(r)["results"][0]["data"]
+                  saida.append({"ticker": a, "nome": d.get("shortName") or a, "preco": float(d["regularMarketPrice"]), "variacao": float(d["regularMarketChangePercent"])})
+              except Exception as e:
+                  print("Falhou", a, e)
+              time.sleep(2)
+          if not saida:
+              raise SystemExit("Nenhuma cotacao veio. Confira o segredo BRAPI_TOKEN.")
+          with open("site/cotacoes.json", "w") as f:
+              json.dump({"atualizado": datetime.now(timezone.utc).isoformat(), "acoes": saida}, f)
+          PY
+          python3 buscar.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: publicar
+        uses: actions/deploy-pages@v5
