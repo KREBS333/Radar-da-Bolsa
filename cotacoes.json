@@ -1,18 +1,18 @@
 {
- "atualizado": "2026-12-29T20:04:21.653663+00:00",
+ "atualizado": "2026-12-29T20:10:20.992016+00:00",
  "acoes": [
   {
    "ticker": "^BVSP",
    "nome": "IBOVESPA",
-   "preco": 168634.64,
-   "variacao": 0.98,
+   "preco": 168661.17,
+   "variacao": 1,
    "maxima": 168840.109375,
    "minima": 166998.5625,
    "volume": 0,
    "min52": 160059,
    "max52": 209714,
    "valorMercado": null,
-   "coletado": "2026-12-29T20:04:06.673913+00:00"
+   "coletado": "2026-12-29T20:10:06.059210+00:00"
   },
   {
    "ticker": "PETR4",
@@ -21,11 +21,11 @@
    "variacao": 1.63,
    "maxima": 42.38,
    "minima": 41.76,
-   "volume": 36221100,
+   "volume": 42411200,
    "min52": 29.53,
    "max52": 59.79,
    "valorMercado": 570743927379,
-   "coletado": "2026-12-29T20:04:07.720853+00:00"
+   "coletado": "2026-12-29T20:10:07.130886+00:00"
   },
   {
    "ticker": "VALE3",
@@ -34,11 +34,11 @@
    "variacao": -0.58,
    "maxima": 55.26,
    "minima": 54.71,
-   "volume": 7065100,
+   "volume": 7112700,
    "min52": 54.19,
    "max52": 91.62,
    "valorMercado": 220081189449,
-   "coletado": "2026-12-29T20:04:08.782774+00:00"
+   "coletado": "2026-12-29T20:10:08.196022+00:00"
   },
   {
    "ticker": "ITUB4",
@@ -47,132 +47,187 @@
    "variacao": 0.28,
    "maxima": 39.54,
    "minima": 39.08,
-   "volume": 12155700,
+   "volume": 12307800,
    "min52": 37.35,
    "max52": 50.85,
    "valorMercado": 461662143939,
-   "coletado": "2026-12-29T20:04:09.826865+00:00"
+   "coletado": "2026-12-29T20:10:09.330249+00:00"
   },
   {
    "ticker": "BBDC4",
    "nome": "BBDC4",
-   "preco": 14.03,
-   "variacao": -2.16,
+   "preco": 14.01,
+   "variacao": -2.3,
    "maxima": 14.15,
    "minima": 13.95,
-   "volume": 21779000,
+   "volume": 21962700,
    "min52": 13.44,
    "max52": 23,
    "valorMercado": 153544047244,
-   "coletado": "2026-12-29T20:04:10.887216+00:00"
+   "coletado": "2026-12-29T20:10:10.461180+00:00"
   },
   {
    "ticker": "BBAS3",
    "nome": "BBAS3",
-   "preco": 14.9,
-   "variacao": 2.41,
+   "preco": 14.87,
+   "variacao": 2.2,
    "maxima": 15.15,
    "minima": 14.53,
-   "volume": 23853900,
+   "volume": 24113200,
    "min52": 14.02,
    "max52": 27.81,
    "valorMercado": 83208779802,
-   "coletado": "2026-12-29T20:04:12.037389+00:00"
+   "coletado": "2026-12-29T20:10:11.491262+00:00"
   },
   {
    "ticker": "ABEV3",
    "nome": "ABEV3",
-   "preco": 15.06,
-   "variacao": 0.2,
+   "preco": 15.05,
+   "variacao": 0.13,
    "maxima": 15.1,
    "minima": 14.92,
-   "volume": 11191400,
+   "volume": 11335800,
    "min52": 13.34,
    "max52": 17.04,
    "valorMercado": 232669885339,
-   "coletado": "2026-12-29T20:04:13.172492+00:00"
+   "coletado": "2026-12-29T20:10:12.618765+00:00"
   },
   {
    "ticker": "ITSA4",
    "nome": "ITSA4",
-   "preco": 12.98,
-   "variacao": 0.93,
+   "preco": 12.96,
+   "variacao": 0.78,
    "maxima": 12.99,
    "minima": 12.8,
-   "volume": 6995200,
+   "volume": 7087900,
    "min52": 11.63,
    "max52": 16.63,
    "valorMercado": 144678032550,
-   "coletado": "2026-12-29T20:04:14.395209+00:00"
+   "coletado": "2026-12-29T20:10:13.659850+00:00"
   },
   {
    "ticker": "WEGE3",
    "nome": "WEGE3",
-   "preco": 47.46,
-   "variacao": 0.68,
+   "preco": 47.48,
+   "variacao": 0.72,
    "maxima": 47.71,
    "minima": 47.19,
-   "volume": 2130000,
+   "volume": 2153100,
    "min52": 41.15,
    "max52": 54.53,
    "valorMercado": 197799989861,
-   "coletado": "2026-12-29T20:04:15.455898+00:00"
+   "coletado": "2026-12-29T20:10:14.727349+00:00"
   },
   {
    "ticker": "B3SA3",
    "nome": "B3SA3",
-   "preco": 15.5,
-   "variacao": 1.31,
+   "preco": 15.51,
+   "variacao": 1.37,
    "maxima": 15.53,
    "minima": 15.22,
-   "volume": 16926700,
+   "volume": 17082700,
    "min52": 11.83,
    "max52": 24.28,
    "valorMercado": 74334946337,
-   "coletado": "2026-12-29T20:04:16.498527+00:00"
+   "coletado": "2026-12-29T20:10:15.758763+00:00"
   },
   {
    "ticker": "PRIO3",
    "nome": "PRIO3",
-   "preco": 60.05,
-   "variacao": 2.42,
+   "preco": 60.06,
+   "variacao": 2.44,
    "maxima": 60.31,
    "minima": 58.76,
-   "volume": 20561700,
+   "volume": 20603000,
    "min52": 40.19,
    "max52": 74.6,
    "valorMercado": 48863278506,
-   "coletado": "2026-12-29T20:04:17.534507+00:00"
+   "coletado": "2026-12-29T20:10:16.857452+00:00"
   },
   {
    "ticker": "RENT3",
    "nome": "RENT3",
-   "preco": 28.31,
-   "variacao": 0.32,
+   "preco": 28.32,
+   "variacao": 0.35,
    "maxima": 28.51,
    "minima": 27.76,
-   "volume": 3592300,
+   "volume": 3642500,
    "min52": 26.21,
    "max52": 54.87,
    "valorMercado": 31385838144,
-   "coletado": "2026-12-29T20:04:18.565060+00:00"
+   "coletado": "2026-12-29T20:10:17.975034+00:00"
   },
   {
    "ticker": "MGLU3",
    "nome": "MGLU3",
-   "preco": 8.56,
-   "variacao": -15,
+   "preco": 8.6,
+   "variacao": -14.6,
    "maxima": 9.55,
    "minima": 8.53,
-   "volume": 54193400,
+   "volume": 54887100,
    "min52": 3.76,
    "max52": 13.93,
    "valorMercado": 7811249102,
-   "coletado": "2026-12-29T20:04:19.648718+00:00"
+   "coletado": "2026-12-29T20:10:19.036837+00:00"
   }
  ],
  "economico": {
   "selic": 13.75
  },
- "noticias": []
+ "noticias": [
+  {
+   "titulo": "GFSA3 salta 40% e MGLU3 perde 14,3% na bolsa; Ibovespa sobe 1% hoje",
+   "fonte": "Visno Invest",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZ21YU1ZDWWNPM0FFRGY0OVVoY2h6d2dUYmlJdmhHeENzc05adXlkTjdta2VGLVlhcEZWbWsxd25nQWFjZnhJVUJNbEhGNVJaQjhyVi1scUlrdU5Fazl0YjRNZjNkTXhWZUdaUng5OTN1Tjd6WVBGcjY2MkpMX25MVkFGMHFydXNxRUNxSnlvM2RoZ0twNjZlRmFSUEl5UTFSU2c?oc=5",
+   "data": "2026-12-29T19:40:45+00:00"
+  },
+  {
+   "titulo": "Informações Financeiras",
+   "fonte": "Enfoque - Informações Financeiras",
+   "link": "https://news.google.com/rss/articles/CBMi6wNBVV95cUxOeWxLeEJpYk9tcXd6SVhpZXFmTHdsSFN1NThTWDJTYVhkSklhbVFEbXdxMTlfaVh0cmNzU0ZDVGI0bjB4b19RRkRnU1otUFUtQmZabXQ5bVE4M25Sc2dpWnoxRUhHU2dWcU9ycWR1TkprYklFM0UyMlk5ZEkzc2FxLVpkRm5WcU90OHBCSUZpd1JIcl96dEhCTUY4WERxXzVXN2k1YnMxUkFuUGRpTW5jekgwVFlJelB4amN3dWtYajZuQnBTRllwUjBPZWVGdVNfaThkcG92R1dtWWpVVGdMdk92QWRXM3hwcWE3V0lUNU1vTGVzSU0yaFVuYmtCTHpRTHpGQlNuUDFCdnc5VUl5NmVhQ0NyVTZZcHFJTWJNT3RlLU1kOEx4a3ZiNGtNRGJhZnZ2VS1hOE9sZDhWRVRGZ1pNVlg4cDBfQmxKTFY1QzM2WjVwUl9kNWRMcl8xblVRb0RYZ2VqdXp6YmU2VkZBem1XS21pMV91VEZfN2NMT29ldVd6c1hldFowN2FVNnkzczJXRjRVTjIteWl3a1hZbnVlVElodkFsOUt5V2tzNTdmVnlCc1Zyak9pNG9PVTJHS3pQX3dxbnBleGtfekUyb0F2b3B6RUFkZExvRnlDcUpMNUg0dnRLWG9GNA?oc=5",
+   "data": "2026-12-29T18:53:01+00:00"
+  },
+  {
+   "titulo": "AZEV3 cai 24,9% e HAPV3 sobe 5,7% na B3; Ibovespa avança 0,8% hoje",
+   "fonte": "Visno Invest",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPVlFTRzBpcE9JSHc5dmlVSXBBWEhJRW9TMW9pMUJhLWc3N1BYWHhUdFRwQmxpVDFIQ2I2aWY3dVczWHNEOHlQM3RDQXowUmN3TlJObjI4ZGtVUU5rTEtfWjNadmpqcnRQNE5UWEZtdUVob0ZsOWRYX0ZvYmU1ak5pMlQ1S3JHSW5aS090UDJVMTF0czZrYTB4WVg3MDJFZw?oc=5",
+   "data": "2026-12-29T18:35:50+00:00"
+  },
+  {
+   "titulo": "Ibovespa sobe com apoio de petroleiras e geopolítica em foco; dólar opera estável",
+   "fonte": "CNN Brasil",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQ1BMNWMyZ3l3V3prOXlNSzhPcXlCbWtkbW40ZDVwSXJha00zUk4za0JjNEw4WVpGWExKdUZLckl2bS1QZFN3aGgybWw5LS04ZTgtREI2SXlqelRsaXhONkNqaEozaWU3cm1WNnF5ME9IZ0hKX2ZlcmlMM0xwOThwdnVuczRoNzBxcmFGYnI0MjRoVkdHWkhQSVZDbEs0d3UwZGFBZjlR?oc=5",
+   "data": "2026-12-29T18:32:39+00:00"
+  },
+  {
+   "titulo": "Informações Financeiras",
+   "fonte": "Enfoque - Informações Financeiras",
+   "link": "https://news.google.com/rss/articles/CBMiqARBVV95cUxNdUEtOGhTc3pjd1BQVEJSLU5tZ3RDNk9FaHdkcnFyQllPQnBTcDh5anNGckFDTjRERExrWGFVUUdrNzFGaC1odWFnNFFrVjdYbC1LWHJ4QkZJSnV1a3llRU9JNUNFaFpfazA1RFNQczVfLW43X21ZYXVDbVBreXdtMVdkaUJsMjVfak5jaUF6NmpFRVgtbzRMNzVOeUNyMHE2Ui02WUdtZWlJYm9yTmUtakxlOGtLT1FXVDBfcS1KaHMzMFRTYVM2ZmdiS0YzUFlWejdHZ21CcWdFZ2Npa0ZrLWFObjFIb2NJT2dvYU5ZMWw3VU5FM0doajJ2NmxZSl9scThicXpramgtNUhKVXpEUDRiNjg2aWRkbTdxeU9VRzBid1JRYkN4UUhFT3Z0b21vMVJQbDlMVE5FaE9oMzZ3em9CODFDemRDVGplLVFDS19BeDgzMVFVcnVGV2djZFNkMU5MMklsZHZabGtYYlEyazNHSlRJTVZLUXFvS1FyN0tFWDVwWnhhMXNPcXctbV9TV1dzYndWQjJITV9nUkF1clZJek5oRllkSnk3cG1ZTkVMUnpGcy1EYjFpQXVSeDlqS0lsS3RMdmFhNzF5YnVELXpGaVBGSnhrcjdYZm9lc2NDMmVWMEtKMFRfUEdXMEtSS1h6YmJsb3hhRlM0NU9DYl9uc3JoamhkdnVBR2c5b0hoWm8zSGtqR0JMQkM2R2tURlVaTGxCNEI?oc=5",
+   "data": "2026-12-29T18:06:56+00:00"
+  },
+  {
+   "titulo": "Ibovespa sobe 0,8% hoje; AZEV3 cai 18,5% e CSNA3 avança 6,1%",
+   "fonte": "Visno Invest",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWWVVcFdYMVI4QTc4dThZVElHMTFVdW4tQ2QzZmZvYkxTeXhIQ2ZNUVlqTGxITll3ZnNrY3gxaHhWTVpfQy11eTNGSlFkU0tVTnppMkRqcHRCUXdkX0N5ZzJ5Z3dLMUo1dWZaTm5DTTJiTlltWVhGSU8zeC1jVWltYk56cm9SbVh5Qjk3RlpxM1hXYlQ0cHc?oc=5",
+   "data": "2026-12-29T17:31:05+00:00"
+  },
+  {
+   "titulo": "Quanto teria quem investiu R$ 70 milhões da primeira Mega da Virada?",
+   "fonte": "ISTOÉ DINHEIRO",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPeWVPWDdLVFN4aGZkRC0yY3dqV2p0dHBVcW85ODV6amdUV3k0WXlORjFOWlBFbTUtVGVXVjJwOXVWZ05EdDNzNUNjTUcwWHlrOGdJVFZCZmgzekMxamFQM19DanhIT256R1pVcmhwMTlKZUktaEc1TzhZeERXZzQ2ejRqR1o5QQ?oc=5",
+   "data": "2026-12-29T17:26:46+00:00"
+  },
+  {
+   "titulo": "Ibovespa escapa da queda puxado pela Petrobras após ataque dos EUA a Cuba; dólar sobe",
+   "fonte": "Estadão",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQaUNyOHJIVzA2bU4tc0ZOTXowRlFqZ0stVFloeGV2NzQxcWVOclhROElQcTh6VXdUby01WmE0Q3gtdzNXVWdlNlhCQ2dwUjl4Y0FhUVdObVE2T1JLV3pqUXdEbUNEcklHcW9ubjJxdU5IcG1CcGZIeldfa2F1MzZib0Zva09mS3R4THpBTFN0dFI5UTV0UlpCVmpFX3FRWTlQX3B2eWV6M0E4OHlQcUpjNGNrcURnX1JtWlYxQTRwQ1hFSy0zZkZERm5SU01ZQmdMaDU1WkhwZkVLXzJzcnVpS2h0UWZCSDUt?oc=5",
+   "data": "2026-12-29T17:25:19+00:00"
+  },
+  {
+   "titulo": "Ibovespa e dólar operam sob cautela no Brasil com mínima histórica de desemprego e IGP-M",
+   "fonte": "Brasil Inovador",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPLUdLdWQtVS1KQ3JMczZYRFd5N1RMUkpPLU1TSUVPbkNJQWNhX2NOQmxyNklmUHk1VDlFWjlzbkJfVW0tbkw3Sk1QemJlWGR3NDlmUk9uTkhNYWszRVBQWHRCbGltdHQwWHhDWHRlV1NTeVc3RUJ6WUVRNXJjbGdxck1NVzV2Q3pVa09FYzdnbWpkWHhZVWNuYlZndHVOTnF6OUZsOUF1OEpPbDVNM0pNM0dqcGp3Vnd3bmow?oc=5",
+   "data": "2026-12-29T17:12:50+00:00"
+  }
+ ]
 }
