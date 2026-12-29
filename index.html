@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}*{box-sizing:border-box}</style></head><body>
+<title>Radar da Bolsa</title>
+<meta name="claude:search" content="Painel de ações da B3 e dos EUA com IA. Mostra maiores altas e quedas, mudanças bruscas, ações para estudar com riscos e responde perguntas, buscando na web.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/* layout: cabeçalho com controles, resumo, altas x baixas, ideias, alertas, chat */
+:root{--bg:#eef2f4;--card:#fff;--fg:#14202b;--mute:#566573;--line:#d5dde3;--accent:#1d4ed8;--onaccent:#fff;--up:#0a7a4b;--down:#c0362c}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e151c;--card:#17212b;--fg:#e7eef4;--mute:#9aabba;--line:#2a3845;--accent:#7aa2ff;--onaccent:#0e151c;--up:#3ecf8e;--down:#ff7b6e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e151c;--card:#17212b;--fg:#e7eef4;--mute:#9aabba;--line:#2a3845;--accent:#7aa2ff;--onaccent:#0e151c;--up:#3ecf8e;--down:#ff7b6e;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+h1,h2{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.2}
+h1{font-size:30px}h2{font-size:17px;margin-bottom:10px}p{margin:0}
+.mute{color:var(--mute);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,input{font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:9px 14px}
+button{cursor:pointer;font-weight:600}
+button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+button.go{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.item{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.item:first-child{border-top:0}
+.top{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{height:5px;border-radius:3px;margin:5px 0;background:currentColor}
+.up{color:var(--up)}.down{color:var(--down)}
+a{color:var(--accent);overflow-wrap:anywhere}
+#answer{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}
+#q{flex:1;min-width:0}
+h3{font:600 15px Sora,system-ui,sans-serif;margin:14px 0 6px}
+select{font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:9px}
+label{display:grid;gap:4px;font-size:13px}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+#tabs button{white-space:nowrap}
+#tabs button[aria-selected="true"]{background:var(--accent);color:var(--onaccent)}
+.panel{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+#fut td,#fut th{padding:5px 4px;font-size:13px}
+#car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:10px}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+.slide svg{width:100%;max-height:260px;border-radius:10px;display:block}
+.slide h3{margin:2px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.big{font:700 22px Sora,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-top:1px solid var(--line)}
+</style>
+<main>
+<header>
+<h1>Radar da Bolsa</h1>
+<p class="mute">O que subiu, o que caiu e o que mudou na bolsa.</p>
+</header><nav id="tabs" role="tablist"><button role="tab" data-t="hoje" aria-selected="true">Hoje</button><button role="tab" data-t="noticias" aria-selected="false">Notícias</button><button role="tab" data-t="acoes" aria-selected="false">Ações</button><button role="tab" data-t="mundo" aria-selected="false">Mundo</button><button role="tab" data-t="simular" aria-selected="false">Simular</button><button role="tab" data-t="ia" aria-selected="false">IA ao vivo</button></nav><div class="panel" role="tabpanel" id="p-hoje"><section id="live" hidden><h2>Cotações automáticas</h2><p class="mute" id="when"></p><div style="overflow-x:auto"><table id="livet"></table></div></section><h2>Fechamento de segunda, 28/12/2026</h2><div class="stats"><section><p class="mute">Ibovespa</p><p class="big">166.997</p></section><section><p class="mute">No dia</p><p class="big up">+0,01%</p></section><section><p class="mute">Em dezembro</p><p class="big down">−6,36%</p></section><section><p class="mute">Em 2026</p><p class="big up">+3,64%</p></section><section><p class="mute">Dólar comercial (+0,57%)</p><p class="big">R$ 5,68</p></section><section><p class="mute">Volume</p><p class="big">R$ 12,6 bi</p></section></div><section><h2>O que mudou hoje</h2><p>A bolsa ficou parada no fim das contas, mas chegou a cair 1,09% durante o dia. Petrobras, Prio e bancos subiram. Localiza, Vamos e Rumo caíram. O destaque foi o Magazine Luiza.</p><p>No 4º trimestre o índice cai 10,38%; em 12 meses sobe 3,79%.</p></section><section><h2>Semana passada e próximos dias</h2><div class="item"><div class="top"><span>Semana do Natal</span><span class="up">+1,17%</span></div><p>O Ibovespa fechou 23/12 em 166.987 pontos; o dólar caiu 0,20% na semana, a R$ 5,65.</p></div><div class="item"><div class="top"><span>29 e 30 de dezembro</span><span class=""></span></div><p>Últimos pregões de 2026.</p></div><div class="item"><div class="top"><span>31/12 e 1º/1</span><span class=""></span></div><p>Bolsa fechada. Volta em 4/1/2027.</p></div></section></div><div class="panel" role="tabpanel" id="p-noticias" hidden><section aria-label="Carrossel de notícias"><h2>Notícias de 28/12</h2><div id="car" tabindex="0"><article class="slide"><svg viewBox="0 0 320 150" role="img" aria-hidden="true"><rect width="320" height="150" fill="#12365a"/><circle cx="250" cy="40" r="22" fill="#f4c95d"/><path d="M40 92q40-30 90-18t80 6q40 6 70 26q-50 6-80-8t-70-6q-50 6-90 0z" fill="#5fbf8a"/><path d="M0 128q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0v22H0z" fill="#2b6ca3"/></svg><p class="mute">Mundo</p><h3>EUA atacam Cuba</h3><p>Ataque anunciado por Trump deixou investidores cautelosos.</p></article><article class="slide"><svg viewBox="0 0 320 150" role="img" aria-hidden="true"><rect width="320" height="150" fill="#24173f"/><g stroke="#b9a6ff" stroke-width="6"><path d="M130 20v110M160 20v110M190 20v110M105 45h110M105 75h110M105 105h110"/></g><rect x="120" y="35" width="80" height="80" rx="10" fill="#7a5cf0"/><rect x="142" y="57" width="36" height="36" rx="4" fill="#e6deff"/></svg><p class="mute">Tecnologia</p><h3>Chips para a China</h3><p>Restrição à venda de chips avançados derrubou Nvidia e AMD na abertura.</p></article><article class="slide"><svg viewBox="0 0 320 150" role="img" aria-hidden="true"><rect width="320" height="150" fill="#0b5d44"/><path d="M70 60h80l-8 70H78z" fill="#f4f1e8"/><path d="M90 65V48a20 20 0 0 1 40 0v17" fill="none" stroke="#f4f1e8" stroke-width="7"/><path d="M175 115l35-35 22 18 40-55" fill="none" stroke="#7dffb8" stroke-width="10"/><path d="M250 38h28v28" fill="none" stroke="#7dffb8" stroke-width="10"/></svg><p class="mute">Brasil</p><h3>Magazine Luiza +12,39%</h3><p>Notícia de que a chinesa JD negocia uma fatia da empresa.</p></article><article class="slide"><svg viewBox="0 0 320 150" role="img" aria-hidden="true"><rect width="320" height="150" fill="#7a2e1d"/><g fill="#ffd2a6"><rect x="60" y="95" width="36" height="35"/><rect x="115" y="75" width="36" height="55"/><rect x="170" y="52" width="36" height="78"/><rect x="225" y="25" width="36" height="105"/></g></svg><p class="mute">Economia</p><h3>Preços subindo</h3><p>IPCA-15 de dezembro: 0,67% no mês e 5,08% em 12 meses.</p></article><article class="slide"><svg viewBox="0 0 320 150" role="img" aria-hidden="true"><rect width="320" height="150" fill="#3a3326"/><rect x="75" y="35" width="70" height="95" rx="12" fill="#161616"/><path d="M75 62h70M75 102h70" stroke="#e0a526" stroke-width="6"/><path d="M175 130l14-35h50l14 35z" fill="#f4c542"/><path d="M200 93l12-30h42l12 30z" fill="#e0a526"/></svg><p class="mute">Commodities</p><h3>Petróleo e ouro</h3><p>Brent a US$ 90,53 e ouro em queda de mais de 1% durante o dia.</p></article><article class="slide"><svg viewBox="0 0 320 150" role="img" aria-hidden="true"><rect width="320" height="150" fill="#182430"/><circle cx="90" cy="75" r="45" fill="#f29b30"/><text x="90" y="93" font-size="52" font-weight="700" text-anchor="middle" fill="#fff">₿</text><path d="M160 40l35 30 25-12 55 60" fill="none" stroke="#ff7b6e" stroke-width="10"/><path d="M247 118h28V90" fill="none" stroke="#ff7b6e" stroke-width="10"/></svg><p class="mute">Cripto</p><h3>Bitcoin em queda</h3><p>Caiu mais de 2,4%, para US$ 48.531, durante o dia.</p></article></div><div class="row"><button id="prev">‹ Anterior</button><button id="next">Próxima ›</button><span id="count" class="mute"></span></div><p class="mute">Imagens são ilustrações, não fotos.</p></section><section><h2>Notícias que mexeram com o mercado</h2><div class="item"><div class="top"><span>EUA atacam Cuba</span><span class=""></span></div><p>Trump anunciou um ataque a instalações ligadas a drones e mísseis. Investidores ficaram mais cautelosos; em Nova York, cruzeiros e aéreas caíram.</p></div><div class="item"><div class="top"><span>Chips e China</span><span class=""></span></div><p>Trump disse que deixará valer a lei que restringe a venda de chips avançados à China, e Pequim ameaça retaliar. Nvidia e AMD caíram mais de 2% na abertura.</p></div><div class="item"><div class="top"><span>Inflação mais alta</span><span class=""></span></div><p>O IPCA-15 de dezembro subiu 0,67% e soma 5,08% em 12 meses, acima do teto da meta (4,5%).</p></div></section></div><div class="panel" role="tabpanel" id="p-acoes" hidden><div class="two"><section><h2>Maiores altas do Ibovespa</h2><div class="item"><div class="top"><span>MGLU3 · Magazine Luiza</span><span class="up">+12,39%</span></div><div class="bar up" style="width:100%"></div><p>Notícia de que a chinesa JD negocia comprar uma fatia minoritária.</p></div><div class="item"><div class="top"><span>CSNA3 · CSN</span><span class="up">+5,72%</span></div><div class="bar up" style="width:46%"></div></div><div class="item"><div class="top"><span>PRIO3 · Prio</span><span class="up">+3,71%</span></div><div class="bar up" style="width:30%"></div><p>Anunciou R$ 1,15 bilhão em dividendos no dia 23.</p></div><div class="item"><div class="top"><span>BRAV3 · Brava Energia</span><span class="up">+1,67%</span></div><div class="bar up" style="width:13%"></div></div><div class="item"><div class="top"><span>BBSE3 · BB Seguridade</span><span class="up">+1,63%</span></div><div class="bar up" style="width:13%"></div></div></section><section><h2>Maiores quedas do Ibovespa</h2><div class="item"><div class="top"><span>NATU3 · Natura</span><span class="down">-4,68%</span></div><div class="bar down" style="width:100%"></div></div><div class="item"><div class="top"><span>HAPV3 · Hapvida</span><span class="down">-4,65%</span></div><div class="bar down" style="width:99%"></div></div><div class="item"><div class="top"><span>MRVE3 · MRV</span><span class="down">-4,02%</span></div><div class="bar down" style="width:86%"></div></div><div class="item"><div class="top"><span>RENT3 · Localiza</span><span class="down">-3,59%</span></div><div class="bar down" style="width:77%"></div></div><div class="item"><div class="top"><span>VAMO3 · Vamos</span><span class="down">-3,40%</span></div><div class="bar down" style="width:73%"></div></div></section></div><div class="two"><section><h2>Fora do Ibovespa: altas</h2><div class="item"><div class="top"><span>PCAR3 · Pão de Açúcar</span><span class="up">+10,18%</span></div><div class="bar up" style="width:100%"></div></div><div class="item"><div class="top"><span>PMAM3 · Paranapanema</span><span class="up">+8,33%</span></div><div class="bar up" style="width:82%"></div><p>Custa centavos (R$ 0,13): risco muito alto.</p></div><div class="item"><div class="top"><span>COCE5 · Enel Ceará</span><span class="up">+8,18%</span></div><div class="bar up" style="width:80%"></div></div></section><section><h2>Fora do Ibovespa: quedas</h2><div class="item"><div class="top"><span>AZEV3 · Azevedo &amp; Travassos</span><span class="down">-17,83%</span></div><div class="bar down" style="width:100%"></div></div><div class="item"><div class="top"><span>VULC3 · Vulcabras</span><span class="down">-6,64%</span></div><div class="bar down" style="width:37%"></div></div><div class="item"><div class="top"><span>KEPL3 · Kepler Weber</span><span class="down">-6,41%</span></div><div class="bar down" style="width:36%"></div></div></section></div><section><h2>Grandes empresas</h2><div style="overflow-x:auto"><table><tr><th>Ação</th><th>Preço</th><th>No dia</th></tr><tr><td>PETR4</td><td>R$ 41,63</td><td class="up">+1,44%</td></tr><tr><td>PETR3</td><td>R$ 46,98</td><td class="up">+1,36%</td></tr><tr><td>VALE3</td><td>R$ 55,22</td><td class="up">+0,22%</td></tr><tr><td>ITUB4</td><td>R$ 39,34</td><td class="up">+0,28%</td></tr><tr><td>BBDC4</td><td>R$ 14,34</td><td class="up">+0,84%</td></tr><tr><td>ITSA4</td><td>R$ 12,86</td><td class="up">+0,31%</td></tr><tr><td>ABEV3</td><td>R$ 15,03</td><td class="up">+0,27%</td></tr><tr><td>MBRF3</td><td>R$ 18,12</td><td class="down">−2,00%</td></tr></table></div><p>Também: Santander (SANB11) +1,11%, Banco do Brasil (BBAS3) +0,76%, WEG (WEGE3) +0,11%, B3 (B3SA3) −0,33%, Rumo (RAIL3) −1,39%.</p></section></div><div class="panel" role="tabpanel" id="p-mundo" hidden><section><h2>Bolsas pelo mundo</h2><div class="item"><div class="top"><span>Dow Jones (EUA)</span><span class="down">−0,11%</span></div><p>Fechamento.</p></div><div class="item"><div class="top"><span>S&amp;P 500 (EUA)</span><span class="down">−0,16%</span></div><p>Fechamento.</p></div><div class="item"><div class="top"><span>Nasdaq (EUA)</span><span class="down">−0,38%</span></div><p>Fechamento.</p></div><div class="item"><div class="top"><span>Nikkei (Japão)</span><span class="down">−0,49%</span></div></div><div class="item"><div class="top"><span>Hang Seng (Hong Kong)</span><span class="down">−1,38%</span></div></div><div class="item"><div class="top"><span>Xangai (China)</span><span class="down">−0,11%</span></div></div><div class="item"><div class="top"><span>Kospi (Coreia)</span><span class="down">−2,1%</span></div></div><div class="item"><div class="top"><span>DAX (Alemanha)</span><span class="up">+0,3%</span></div><p>Durante o dia. Londres não abriu.</p></div></section><section><h2>Dólar, petróleo, ouro e bitcoin</h2><div class="item"><div class="top"><span>Dólar comercial</span><span class="">R$ 5,68</span></div><p>Alta de 0,57% hoje.</p></div><div class="item"><div class="top"><span>Euro comercial</span><span class="">R$ 6,06</span></div><p>Alta de 0,54% hoje.</p></div><div class="item"><div class="top"><span>Petróleo Brent</span><span class="down">US$ 90,53</span></div><p>−0,3%, durante o dia.</p></div><div class="item"><div class="top"><span>Ouro (onça)</span><span class="down">US$ 3.607</span></div><p>Queda de mais de 1%, durante o dia.</p></div><div class="item"><div class="top"><span>Bitcoin</span><span class="down">US$ 48.531</span></div><p>Queda de mais de 2,4%, durante o dia.</p></div></section><section><h2>Juros, inflação e economia</h2><div class="item"><div class="top"><span>Selic hoje</span><span class="">13,75% ao ano</span></div><p>Mantida pelo Copom em 9/12.</p></div><div class="item"><div class="top"><span>Inflação prevista para 2026</span><span class="down">5,21%</span></div><p>Era 5,20% há uma semana.</p></div><div class="item"><div class="top"><span>Crescimento (PIB) em 2026</span><span class="down">1,67%</span></div><p>Era 1,69% há uma semana.</p></div><div class="item"><div class="top"><span>Previsão para 2027</span><span class=""></span></div><p>Inflação 5,38%, PIB 0,60%, Selic 12,75%, dólar R$ 5,55.</p></div><p class="mute">Boletim Focus de 28/12: são previsões do mercado, não garantias.</p></section><section><h2>2026: as grandes mudanças</h2><div class="item"><div class="top"><span>Janeiro</span></div><p>Alta de 12,56% no mês.</p></div><div class="item"><div class="top"><span>5 de outubro</span></div><p>Recorde: passou de 209 mil pontos no dia, após o 1º turno (+7,70%).</p></div><div class="item"><div class="top"><span>26 de outubro</span></div><p>Após o 2º turno, circuit breaker e queda de 13,88%. O dólar subiu 8,21%.</p></div><div class="item"><div class="top"><span>Novembro</span></div><p>Recuperação de 6,21%. Magazine Luiza subiu 127% no mês.</p></div><div class="item"><div class="top"><span>15 de dezembro</span></div><p>Fechou em 162.466 pontos, quarta queda seguida.</p></div><div class="item"><div class="top"><span>28 de dezembro</span></div><p>Fechou em 166.997 pontos, praticamente estável.</p></div></section></div><div class="panel" role="tabpanel" id="p-simular" hidden><section id="sim">
+<h2>Simular um investimento</h2>
+<div class="row">
+<label>Ação <select id="stk"></select></label>
+<label>Valor (R$) <input id="val" inputmode="decimal" min="1" step="100" type="number" value="1000"/></label>
+<label>Meu palpite (% ao ano) <input id="rate" inputmode="decimal" step="1" type="number" value="10"/></label>
+</div>
+<p id="info"></p>
+<h3>Se você investir hoje</h3>
+<div style="overflow-x:auto"><table id="fut"></table></div>
+<p class="mute">São simulações, não previsões. Ninguém sabe quanto uma ação vai render. Renda fixa supõe a Selic fixa em 13,75% (o mercado espera que ela caia), sem descontar imposto. Sem taxas e dividendos.</p>
+<h3>Se você tivesse investido no passado</h3>
+<div id="past"></div>
+</section><section><h2>Entenda em uma linha</h2><div class="item"><div class="top"><span>Ibovespa</span><span class=""></span></div><p>Índice das ações mais negociadas da bolsa brasileira.</p></div><div class="item"><div class="top"><span>Selic</span><span class=""></span></div><p>Juro básico. Quando está alto, a renda fixa concorre mais com as ações.</p></div><div class="item"><div class="top"><span>Circuit breaker</span><span class=""></span></div><p>Pausa automática nas negociações quando a queda é muito forte.</p></div></section></div><div class="panel" role="tabpanel" id="p-ia" hidden><div class="row">
+<button aria-pressed="true" data-m="br">Brasil (B3)</button>
+<button aria-pressed="false" data-m="us">Estados Unidos</button>
+<button class="go" id="run">Atualizar agora</button>
+<button hidden="" id="stop">Parar</button>
+</div><p class="mute" id="status" role="status"></p><div id="report" style="display:grid;gap:18px"></div><section>
+<h2>Pergunte à IA</h2>
+<form class="row" id="form"><input aria-label="Sua pergunta" id="q" maxlength="300" placeholder="Ex.: o que aconteceu com PETR4?"/><button class="go" id="ask">Perguntar</button></form>
+<div id="answer"></div><div class="mute" id="asrc"></div>
+</section></div><div class="mute"><p>Fontes:</p><div><a href="https://exame.com/invest/mercados/ibovespa-hoje-28-12-2026/" rel="noopener" target="_blank">Exame: Cuba, chips e mercados do dia</a></div><div><a href="https://pt.euronews.com/2026/12/28/estados-unidos-wall-street-recua-e-dolar-sobe-apos-ataques-a-cuba" rel="noopener" target="_blank">Euronews: Wall Street, petróleo, ouro e bitcoin</a></div><div><a href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-eleva-previsao-de-inflacao-e-reduz-de-crescimento-economico" rel="noopener" target="_blank">Agência Brasil: Boletim Focus</a></div><div><a href="https://istoedinheiro.com.br/b3-natal-ano-novo-2026-2027-calendario-pregao" rel="noopener" target="_blank">IstoÉ Dinheiro: calendário da B3</a></div><div><a href="https://trademap.com.br/noticias/news-8753796" rel="noopener" target="_blank">TradeMap: fechamento, altas e quedas</a></div><div><a href="https://dgabc.com.br/Noticia/4376748/fechamento-do-mercado-financeiro" rel="noopener" target="_blank">Diário do Grande ABC: preços, dólar e volume</a></div><div><a href="https://visnoinvest.com.br/news/17381/ibovespa-fecha-estavel-em-166-99688-pts-28-12-mglu3-sobe-124" rel="noopener" target="_blank">VisnoInvest: ações fora do índice</a></div><div><a href="https://www.infomoney.com.br/mercados/da-euforia-ao-circuit-breaker-os-momentos-que-marcaram-o-ibovespa-em-2026/" rel="noopener" target="_blank">InfoMoney: momentos de 2026</a></div></div><p class="mute">Conteúdo educativo gerado por IA, não é recomendação de investimento. A IA pode errar e os preços podem estar atrasados: confirme na corretora antes de comprar ou vender.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const NAMES={br:"Brasil (B3, Ibovespa)",us:"Estados Unidos (NYSE e Nasdaq)"};
+let market="br",sample=null,ctl=null,busy=false;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+const arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==="object"):[];
+function links(box,list){box.textContent="";const ok=arr(list).filter(s=>/^https?:\/\//.test(s.url));if(!ok.length)return;box.append(el("p","Fontes:"));ok.slice(0,8).forEach(s=>{const a=el("a",s.title||s.url);a.href=s.url;a.target="_blank";a.rel="noopener";const d=el("div");d.append(a);box.append(d)})}
+function card(title){const s=el("section");s.append(el("h2",title));return s}
+function item(head,right,cls,texts){const d=el("div",null,"item"),t=el("div",null,"top");t.append(el("span",head),el("span",right||"",cls));d.append(t);texts.filter(Boolean).forEach(x=>d.append(el("p",x)));return d}
+function movers(title,list,cls){
+  const s=card(title),rows=arr(list),max=Math.max(1,...rows.map(r=>Math.abs(Number(r.variacao))||0));
+  rows.forEach(r=>{const n=Number(r.variacao),has=r.variacao!==null&&r.variacao!==""&&Number.isFinite(n);
+    const d=item(String(r.ticker||"?")+" · "+String(r.nome||""),has?(n>0?"+":"")+n.toLocaleString("pt-BR")+"%":"sem dado",cls,[]);
+    if(has){const b=el("div",null,"bar "+cls);b.style.width=Math.abs(n)/max*100+"%";d.append(b)}
+    d.append(el("p",String(r.motivo||"")));s.append(d)});
+  if(!rows.length)s.append(el("p","Nenhum dado confiável encontrado.","mute"));
+  return s;
+}
+function render(saved){
+  const box=$("report");box.textContent="";
+  if(!saved)return;
+  const d=saved.data;
+  const r=card("Resumo do mercado");r.append(el("p",String(d.resumo||"")),el("p","Dados de: "+String(d.data_referencia||"não informado")+" · período: "+String(d.periodo||"não informado")+" · análise feita em "+saved.at,"mute"));box.append(r);
+  const two=el("div",null,"two");two.append(movers("Maiores altas",d.altas,"up"),movers("Maiores quedas",d.baixas,"down"));box.append(two);
+  const a=card("Mudanças bruscas e alertas");arr(d.alertas).forEach(x=>a.append(item(String(x.titulo||""),"","",[String(x.detalhe||"")])));if(!arr(d.alertas).length)a.append(el("p","Nada fora do comum encontrado.","mute"));box.append(a);
+  const i=card("Ações para estudar agora");arr(d.ideias).forEach(x=>i.append(item(String(x.ticker||""),x.risco?"risco "+x.risco:"","mute",[String(x.a_favor||""),x.contra?"Contra: "+x.contra:""])));box.append(i);
+  const f=el("div",null,"mute");links(f,d.fontes);box.append(f);
+}
+const ERR={rate_limited:"Limite de uso atingido. Tente de novo mais tarde.",not_granted:"Você não autorizou o uso da IA. Recarregue a página para permitir.",invalid_json:"A resposta veio incompleta. Tente de novo.",session_expired:"Entre na sua conta de novo.",cancelled:"Análise interrompida.",web_search_unavailable:"A busca na internet não está disponível aqui."};
+const msg=e=>ERR[e&&e.code]||"Não deu certo agora. Tente de novo.";
+function lock(v){busy=v;const off=v||!sample;$("run").disabled=off;$("ask").disabled=off;$("stop").hidden=!v;document.querySelectorAll("[data-m]").forEach(b=>b.disabled=v)}
+const today=()=>new Date().toLocaleDateString("pt-BR");
+$("run").onclick=async()=>{
+  if(!sample||busy)return;const m=market;ctl=new AbortController();lock(true);
+  $("status").textContent="Pesquisando na internet. Pode levar um ou dois minutos…";
+  const prompt=`Hoje é ${today()}. Pesquise na web e analise o mercado de ações: ${NAMES[m]}. Use o pregão ou a semana mais recente. Não invente números: se não confirmar uma variação, use null. "ideias" são ações para o leitor estudar, com pontos a favor e contra; nunca prometa ganho. Escreva em português simples. Responda somente com JSON neste formato:
+{"data_referencia":"dd/mm/aaaa","periodo":"dia ou semana","resumo":"3 frases","altas":[{"ticker":"","nome":"","variacao":1.2,"motivo":""}],"baixas":[{"ticker":"","nome":"","variacao":-1.2,"motivo":""}],"alertas":[{"titulo":"","detalhe":""}],"ideias":[{"ticker":"","a_favor":"","contra":"","risco":"baixo|médio|alto"}],"fontes":[{"title":"","url":""}]}
+Até 5 altas, 5 baixas, 4 alertas e 4 ideias.`;
+  try{
+    const data=await sample.json(prompt,{webSearch:true,signal:ctl.signal,cache:false});
+    if(!data||typeof data!=="object")throw{code:"invalid_json"};
+    const saved={data,day:today(),at:new Date().toLocaleString("pt-BR")};store.set("radar-"+m,saved);render(saved);$("status").textContent="";
+  }catch(e){$("status").textContent=msg(e)}
+  lock(false);
+};
+$("form").onsubmit=async ev=>{
+  ev.preventDefault();const q=$("q").value.trim();if(!q||!sample||busy)return;ctl=new AbortController();lock(true);
+  $("answer").textContent="Pesquisando…";$("asrc").textContent="";
+  try{
+    const last=store.get("radar-"+market);
+    const res=await sample(`Hoje é ${today()}. Você é um assistente de educação sobre ações; mercado em foco: ${NAMES[market]}. Pesquise na web, responda em português simples, em texto sem formatação Markdown, cite a data dos números e os riscos, sem prometer ganhos.${last?"\nÚltima análise desta página: "+JSON.stringify(last.data).slice(0,6000):""}\n\nPergunta: ${q}`,{webSearch:true,signal:ctl.signal,cache:false,onText:({text})=>$("answer").textContent=text});
+    $("answer").textContent=res.text;links($("asrc"),res.sources);
+  }catch(e){$("answer").textContent=(e.text?e.text+"\n\n":"")+msg(e)}
+  lock(false);
+};
+$("stop").onclick=()=>ctl&&ctl.abort();
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{market=b.dataset.m;document.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("answer").textContent="";$("asrc").textContent="";render(store.get("radar-"+market))});
+render(store.get("radar-br"));lock(false);
+const STOCKS=[["MGLU3","Magazine Luiza",10.07],["PETR4","Petrobras",41.63],["VALE3","Vale",55.22],["ITUB4","Itaú",39.34],["BBDC4","Bradesco",14.34],["BBAS3","Banco do Brasil"],["ABEV3","Ambev",15.03],["ITSA4","Itaúsa",12.86]];
+const PAST={MGLU3:[[1,15.13],[2,69.40],[5,-83.90]],BBAS3:[[1,-31.91],[2,-36.02],[5,39.00]]};
+const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function table(t,head,rows){t.textContent="";[head,...rows].forEach((r,i)=>{const tr=el("tr");r.forEach(c=>tr.append(el(i?"td":"th",c)));t.append(tr)})}
+STOCKS.forEach(([t,n])=>{const o=el("option",n+" ("+t+")");o.value=t;$("stk").append(o)});
+function simulate(){
+  const [t,n,price]=STOCKS.find(x=>x[0]===$("stk").value),v=Math.max(0,Number($("val").value)||0),g=Math.max(-99,Number($("rate").value)||0)/100;
+  $("info").textContent=price?"Último preço disponível: "+brl(price)+". Com "+brl(v)+" dá para comprar "+Math.floor(v/price)+" ações.":"Confira o preço atual na corretora.";
+  const calc=(r,y)=>brl(v*Math.pow(1+r,y));
+  table($("fut"),["Cenário","1 ano","2 anos","5 anos"],[["Ruim (−15% ao ano)",-.15],["Parada (0%)",0],["Boa (+15% ao ano)",.15],["Meu palpite",g],["Renda fixa (Selic)",.1375]].map(([name,r])=>[name,calc(r,1),calc(r,2),calc(r,5)]));
+  const box=$("past");box.textContent="";
+  if(PAST[t]){const w=el("div");w.style.overflowX="auto";const tb=el("table");table(tb,["Investido há","Variação no período","Hoje você teria"],PAST[t].map(([y,p])=>[y+(y>1?" anos":" ano"),(p>0?"+":"")+p.toLocaleString("pt-BR")+"%",brl(v*(1+p/100))]));w.append(tb);box.append(w);const a=el("a","Fonte: Investidor10");a.href="https://investidor10.com.br/acoes/"+t.toLowerCase()+"/";a.target="_blank";a.rel="noopener";box.append(a)}
+  else if(!window.claude){box.append(el("p","Ainda não tenho o histórico desta ação.","mute"))}
+  else{const b=el("button","Perguntar à IA o desempenho passado");b.onclick=()=>{if(!sample||busy){box.append(el("p","A IA não está disponível agora."));return}$("q").value="Quanto a ação "+t+" variou em 1, 2 e 5 anos?";document.querySelector('[data-t="ia"]').click();$("form").requestSubmit()};box.append(el("p","Ainda não tenho o histórico desta ação.","mute"),b)}
+}
+const tabs=[...document.querySelectorAll("[data-t]")];
+tabs.forEach(b=>b.onclick=()=>tabs.forEach(x=>{x.setAttribute("aria-selected",x===b);$("p-"+x.dataset.t).hidden=x!==b}));
+const car=$("car"),slides=[...car.querySelectorAll(".slide")];let cur=0;
+function go(n){cur=(n+slides.length)%slides.length;car.scrollTo({left:slides[cur].offsetLeft-slides[0].offsetLeft,behavior:"smooth"});$("count").textContent=(cur+1)+" de "+slides.length}
+$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
+car.addEventListener("scroll",()=>{cur=Math.round(car.scrollLeft/(car.clientWidth+12));$("count").textContent=(cur+1)+" de "+slides.length});
+car.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(cur+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1)}});
+$("count").textContent="1 de "+slides.length;
+if(!window.claude)document.querySelector('[data-t="ia"]').hidden=true;
+fetch("cotacoes.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(d=>{
+  if(!d)return;const t=$("livet");t.textContent="";
+  [["Ativo","Preço","No dia"],...d.acoes].forEach((q,i)=>{const tr=el("tr");
+    if(!i)q.forEach(c=>tr.append(el("th",c)));
+    else{const ib=q.ticker==="^BVSP";tr.append(el("td",ib?"Ibovespa":q.ticker),el("td",ib?Math.round(q.preco).toLocaleString("pt-BR")+" pts":brl(q.preco)),el("td",(q.variacao>0?"+":"")+q.variacao.toFixed(2).replace(".",",")+"%",q.variacao<0?"down":"up"));
+      const s=STOCKS.find(x=>x[0]===q.ticker);if(s)s[2]=q.preco}
+    t.append(tr)});
+  $("when").textContent="Buscadas em "+new Date(d.atualizado).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"})+" (Brasília). Podem ter atraso. As outras informações da página são de 28/12/2026.";
+  $("live").hidden=false;simulate();
+}).catch(()=>{});
+["stk","val","rate"].forEach(i=>$(i).addEventListener("input",simulate));simulate();
+(async()=>{
+  $("status").textContent="Conectando à IA…";
+  const s=window.claude?await claude.use("sample"):null;
+  const lim=s?await s.limits().catch(()=>null):null;
+  if(s&&lim&&lim.webSearch){sample=s;$("status").textContent=""}
+  else $("status").textContent="A IA com busca na internet não está disponível nesta visualização. Abra a página logado no Claude.";
+  lock(false);
+  const t=today();
+  if(sample&&store.get("radar-br")?.day!==t&&store.get("radar-try")!==t){store.set("radar-try",t);$("run").click()}
+})();
+</script>
+
+</body></html>
