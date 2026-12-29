@@ -4,8 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Seg a Sex - 10:30, 13:30, 16:30, 18:30 (UTC)
-    - cron: "30 13,16,19,21 * * 1-5"
+    - cron: "0 13,16,19,21 * * 1-5"
 
 permissions:
   contents: write
@@ -15,61 +14,50 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Coletar cotacoes reais
+        with:
+          persist-credentials: true # NECESSÁRIO para poder fazer git push
+
+      - name: Instalar dependencias e buscar dados
         env:
           BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
         run: |
+          python3 -m pip install requests
           cat > buscar.py <<'PY'
-          import json, os, urllib.request, urllib.parse, time
+          import json, os, requests, time
           from datetime import datetime, timezone
 
-          # Lista expandida com as acoes mais liquidas da B3
-          tickers = ["^BVSP", "PETR4", "VALE3", "ITUB4", "BBDC4", "BBAS3", "ABEV3", "ITSA4", "WEGE3", "MGLU3", "RENT3", "PRIO3", "ELET3", "GOAU4", "CSNA3"]
+          tickers = ["^BVSP", "PETR4", "VALE3", "ITUB4", "BBDC4", "BBAS3", "ABEV3", "ITSA4", "WEGE3", "MGLU3"]
           saida = []
           token = os.environ.get("BRAPI_TOKEN", "")
 
-          # Busca em lote (mais eficiente e evita erros de rate limit)
-          symbols = ",".join([urllib.parse.quote(t) for t in tickers])
-          url = f"https://brapi.dev/api/v2/stocks/quote?symbols={symbols}&token={token}"
+          for t in tickers:
+              try:
+                  url = f"https://brapi.dev/api/v2/stocks/quote?symbols={t}&token={token}"
+                  r = requests.get(url, timeout=15)
+                  if r.status_code == 200:
+                      d = r.json().get("results", [{}])[0]
+                      preco = float(d.get("regularMarketPrice", 0))
+                      if preco > 0:
+                          saida.append({
+                              "ticker": t,
+                              "nome": d.get("shortName", t),
+                              "preco": preco,
+                              "variacao": float(d.get("regularMarketChangePercent", 0))
+                          })
+                  time.sleep(1)
+              except Exception as e:
+                  print(f"Erro em {t}: {e}")
 
-          try:
-              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-              with urllib.request.urlopen(req, timeout=30) as r:
-                  res = json.load(r)
-                  if "results" in res:
-                      for d in res["results"]:
-                          ticker = d.get("symbol", "").upper()
-                          preco = d.get("regularMarketPrice")
-                          variacao = d.get("regularMarketChangePercent")
-
-                          # SEGURANCA: So aceita se o preco for um numero real e maior que zero
-                          if ticker and preco and float(preco) > 0:
-                              saida.append({
-                                  "ticker": ticker,
-                                  "nome": d.get("shortName", ticker),
-                                  "preco": float(preco),
-                                  "variacao": float(variacao) if variacao is not None else 0
-                              })
-          except Exception as e:
-              print(f"Erro na coleta: {e}")
-
-          # So salva se tivermos dados validos (impede o bug do zero por falha de API)
           if len(saida) >= 3:
               with open("cotacoes.json", "w") as f:
-                  json.dump({
-                      "atualizado": datetime.now(timezone.utc).isoformat(),
-                      "acoes": saida
-                  }, f)
-              print(f"Sucesso: {len(saida)} acoes coletadas.")
-          else:
-              print("Falha: Dados insuficientes. Arquivo original preservado.")
+                  json.dump({"atualizado": datetime.now(timezone.utc).isoformat(), "acoes": saida}, f)
           PY
           python3 buscar.py
 
-      - name: Atualizar no GitHub
+      - name: Commit e Push
         run: |
           git config --global user.name "Radar Bot"
           git config --global user.email "bot@radar.com"
           git add cotacoes.json
-          git commit -m "📊 Mercado atualizado: $(date)" || exit 0
+          git commit -m "📊 Cotações atualizadas: $(date)" || echo "Sem mudanças"
           git push
