@@ -4,8 +4,8 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # Seg a Sex - 11h, 14h, 17h, 19h (UTC)
-    - cron: "0 14,17,20,22 * * 1-5"
+    # Seg a Sex - 10:30, 13:30, 16:30, 18:30 (UTC)
+    - cron: "30 13,16,19,21 * * 1-5"
 
 permissions:
   contents: write
@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Buscar cotacoes
+      - name: Coletar cotacoes reais
         env:
           BRAPI_TOKEN: ${{ secrets.BRAPI_TOKEN }}
         run: |
@@ -23,45 +23,53 @@ jobs:
           import json, os, urllib.request, urllib.parse, time
           from datetime import datetime, timezone
 
-          # Lista de acoes principais
-          acoes = ["^BVSP", "PETR4", "VALE3", "ITUB4", "BBDC4", "BBAS3", "ABEV3", "ITSA4", "WEGE3", "MGLU3"]
+          # Lista expandida com as acoes mais liquidas da B3
+          tickers = ["^BVSP", "PETR4", "VALE3", "ITUB4", "BBDC4", "BBAS3", "ABEV3", "ITSA4", "WEGE3", "MGLU3", "RENT3", "PRIO3", "ELET3", "GOAU4", "CSNA3"]
           saida = []
-
           token = os.environ.get("BRAPI_TOKEN", "")
 
-          for a in acoes:
-              try:
-                  url = f"https://brapi.dev/api/v2/stocks/quote?symbols={urllib.parse.quote(a)}&token={token}"
-                  req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+          # Busca em lote (mais eficiente e evita erros de rate limit)
+          symbols = ",".join([urllib.parse.quote(t) for t in tickers])
+          url = f"https://brapi.dev/api/v2/stocks/quote?symbols={symbols}&token={token}"
 
-                  with urllib.request.urlopen(req, timeout=20) as r:
-                      res = json.load(r)
-                      if "results" in res and res["results"]:
-                          d = res["results"][0]
-                          # Validacao crucial: so adiciona se o preco for maior que zero
-                          preco = float(d.get("regularMarketPrice", 0))
-                          if preco > 0:
+          try:
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  res = json.load(r)
+                  if "results" in res:
+                      for d in res["results"]:
+                          ticker = d.get("symbol", "").upper()
+                          preco = d.get("regularMarketPrice")
+                          variacao = d.get("regularMarketChangePercent")
+
+                          # SEGURANCA: So aceita se o preco for um numero real e maior que zero
+                          if ticker and preco and float(preco) > 0:
                               saida.append({
-                                  "ticker": a,
-                                  "nome": d.get("shortName", a),
-                                  "preco": preco,
-                                  "variacao": float(d.get("regularMarketChangePercent", 0))
+                                  "ticker": ticker,
+                                  "nome": d.get("shortName", ticker),
+                                  "preco": float(preco),
+                                  "variacao": float(variacao) if variacao is not None else 0
                               })
-                  time.sleep(1) # Evita bloqueio da API
-              except Exception as e:
-                  print(f"Erro em {a}: {e}")
+          except Exception as e:
+              print(f"Erro na coleta: {e}")
 
-          # Se falhar totalmente, nao sobrescreve o arquivo com lixo
-          if saida:
+          # So salva se tivermos dados validos (impede o bug do zero por falha de API)
+          if len(saida) >= 3:
               with open("cotacoes.json", "w") as f:
-                  json.dump({"atualizado": datetime.now(timezone.utc).isoformat(), "acoes": saida}, f)
+                  json.dump({
+                      "atualizado": datetime.now(timezone.utc).isoformat(),
+                      "acoes": saida
+                  }, f)
+              print(f"Sucesso: {len(saida)} acoes coletadas.")
+          else:
+              print("Falha: Dados insuficientes. Arquivo original preservado.")
           PY
           python3 buscar.py
 
-      - name: Commit e Push
+      - name: Atualizar no GitHub
         run: |
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "actions@github.com"
+          git config --global user.name "Radar Bot"
+          git config --global user.email "bot@radar.com"
           git add cotacoes.json
-          git commit -m "📊 Cotações atualizadas: $(date)" || exit 0
+          git commit -m "📊 Mercado atualizado: $(date)" || exit 0
           git push
