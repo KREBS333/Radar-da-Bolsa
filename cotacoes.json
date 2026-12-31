@@ -1,18 +1,18 @@
 {
- "atualizado": "2026-12-31T01:47:44.350331+00:00",
+ "atualizado": "2026-12-31T20:37:44.846824+00:00",
  "acoes": [
   {
    "ticker": "^BVSP",
    "nome": "IBOVESPA",
    "preco": 168104.05,
    "variacao": -0.07,
-   "maxima": 168942.265625,
-   "minima": 167790.21875,
-   "volume": 0,
+   "maxima": 168942,
+   "minima": 167790,
+   "volume": 5255200,
    "min52": 160059,
    "max52": 209714,
    "valorMercado": null,
-   "coletado": "2026-12-31T01:47:27.812111+00:00"
+   "coletado": "2026-12-31T20:37:30.373422+00:00"
   },
   {
    "ticker": "PETR4",
@@ -24,8 +24,8 @@
    "volume": 23512700,
    "min52": 29.53,
    "max52": 59.79,
-   "valorMercado": 577684238246,
-   "coletado": "2026-12-31T01:47:28.953591+00:00"
+   "valorMercado": 572763187827,
+   "coletado": "2026-12-31T20:37:31.411897+00:00"
   },
   {
    "ticker": "VALE3",
@@ -37,8 +37,8 @@
    "volume": 12649200,
    "min52": 54.06,
    "max52": 91.62,
-   "valorMercado": 218566682292,
-   "coletado": "2026-12-31T01:47:30.101257+00:00"
+   "valorMercado": 215457970678,
+   "coletado": "2026-12-31T20:37:32.462559+00:00"
   },
   {
    "ticker": "ITUB4",
@@ -50,8 +50,8 @@
    "volume": 12735500,
    "min52": 37.35,
    "max52": 50.85,
-   "valorMercado": 461891494790,
-   "coletado": "2026-12-31T01:47:31.233858+00:00"
+   "valorMercado": 459721837677,
+   "coletado": "2026-12-31T20:37:33.488798+00:00"
   },
   {
    "ticker": "BBDC4",
@@ -63,8 +63,8 @@
    "volume": 16304900,
    "min52": 13.44,
    "max52": 23,
-   "valorMercado": 150305860529,
-   "coletado": "2026-12-31T01:47:32.500301+00:00"
+   "valorMercado": 150585436138,
+   "coletado": "2026-12-31T20:37:34.535636+00:00"
   },
   {
    "ticker": "BBAS3",
@@ -76,8 +76,8 @@
    "volume": 27413200,
    "min52": 14.02,
    "max52": 27.81,
-   "valorMercado": 85324741218,
-   "coletado": "2026-12-31T01:47:33.779610+00:00"
+   "valorMercado": 84752857395,
+   "coletado": "2026-12-31T20:37:35.566100+00:00"
   },
   {
    "ticker": "ABEV3",
@@ -90,7 +90,7 @@
    "min52": 13.34,
    "max52": 17.04,
    "valorMercado": 232669885339,
-   "coletado": "2026-12-31T01:47:34.903412+00:00"
+   "coletado": "2026-12-31T20:37:36.642965+00:00"
   },
   {
    "ticker": "ITSA4",
@@ -102,8 +102,8 @@
    "volume": 13612700,
    "min52": 11.63,
    "max52": 16.63,
-   "valorMercado": 145974044113,
-   "coletado": "2026-12-31T01:47:36.029636+00:00"
+   "valorMercado": 146345180716,
+   "coletado": "2026-12-31T20:37:37.679277+00:00"
   },
   {
    "ticker": "WEGE3",
@@ -115,8 +115,8 @@
    "volume": 3812800,
    "min52": 41.15,
    "max52": 54.53,
-   "valorMercado": 198429398021,
-   "coletado": "2026-12-31T01:47:37.161689+00:00"
+   "valorMercado": 198345475866,
+   "coletado": "2026-12-31T20:37:38.718410+00:00"
   },
   {
    "ticker": "B3SA3",
@@ -128,8 +128,8 @@
    "volume": 13295300,
    "min52": 11.83,
    "max52": 24.28,
-   "valorMercado": 74626453332,
-   "coletado": "2026-12-31T01:47:38.275830+00:00"
+   "valorMercado": 75063718458,
+   "coletado": "2026-12-31T20:37:39.761542+00:00"
   },
   {
    "ticker": "PRIO3",
@@ -141,8 +141,8 @@
    "volume": 7082600,
    "min52": 40.19,
    "max52": 74.6,
-   "valorMercado": 49963389567,
-   "coletado": "2026-12-31T01:47:39.407227+00:00"
+   "valorMercado": 49930052098,
+   "coletado": "2026-12-31T20:37:40.804941+00:00"
   },
   {
    "ticker": "RENT3",
@@ -154,8 +154,8 @@
    "volume": 5084700,
    "min52": 26.21,
    "max52": 54.87,
-   "valorMercado": 31430528723,
-   "coletado": "2026-12-31T01:47:40.533241+00:00"
+   "valorMercado": 31260139189,
+   "coletado": "2026-12-31T20:37:41.844161+00:00"
   },
   {
    "ticker": "MGLU3",
@@ -167,8 +167,8 @@
    "volume": 46597200,
    "min52": 3.76,
    "max52": 13.93,
-   "valorMercado": 6267616093,
-   "coletado": "2026-12-31T01:47:41.778948+00:00"
+   "valorMercado": 6430512087,
+   "coletado": "2026-12-31T20:37:42.873379+00:00"
   }
  ],
  "economico": {
@@ -176,58 +176,58 @@
  },
  "noticias": [
   {
-   "titulo": "Ibovespa encerra 2026 em alta de 4,33%, mas perde força após recordes",
-   "fonte": "brazileconomy.com.br",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOODYzSWhScjBhVjdLSU43bXRMb1ZVbEpkeVNvN0E1bUZqNm5haURJaFkyZ1VDUVhEM3VXckZZTWt2dXh2RFR6elVjY1M5ZHJBTHdzR1BDcnpBRmxVMHppcUNjb0d2RWZoR0Q1eGRwVFlVdzEyWV95dThqTGtjY1hDc1c1MXc0ZERyT3ZkZ3BzRWZpVDFqNUdNbGlzb21tY2RQbERfRU1naHJIT25idTlPOEIwbw?oc=5",
-   "data": "2026-12-31T01:18:25+00:00"
+   "titulo": "Ibovespa vira para queda no último pregão de 2026 e perde os 168 mil pontos; dólar sobe a R$ 5,73",
+   "fonte": "Estadão",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPbWRpcHpKSGJIUWM0UmY3NEhfMEs1UlRRRExrTzZsVTRBU0NKRE14MVEwWEV3YlRhTUxVZjNwdTh5bk9pU2hwMWdLTVZ0MG9FZkZLaFN1dnkyMWt1ZmRPY1hmTHlIenExd2N5WkdXWTNKazBBNEdoSU43WFVOS0liaW5HeG5tV1kxR1pWRmN1M2ZyQXIwV2llQVUyc2VTMWlHRU9ENWFpZklUNW9NcjhvbGJ1ZjRQbDVYSFF5LXF0bVlLTHN4VW45UDJOdDA5YjJCektMY3o4VU11OXM?oc=5",
+   "data": "2026-12-31T19:54:50+00:00"
   },
   {
-   "titulo": "As 10 ações que mais subiram no Ibovespa em 2026",
-   "fonte": "InfoMoney",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5vRWJ6ekttVkJOTEo1d3lvYWlLREt5WjE1RmFHV0t6akUwUmpBc0traHlTUTJzaHFwNm9SNTlDb0t1UHZLYnFHWWtsUFhMeTg5S2U4VzdFTDJmbTY2ZlRwZU5tZzdTTkhpLVRpM1YtazQ1WUpa0gF6QVVfeXFMTUJ2UUxTeVF1N0RiaVVsZmlPd2hTQnlsMnJKMUNLQVdzalVqMy1HcW5mUUdRQnF5OFk5b1BpbFZ0WDNVaUprMzhtSjhzblp0UnhsVkFua0Jpdm5pN2hBYUpXMktwNzQyY251SGN0Nkk4akloY3AwNWRweEE?oc=5",
-   "data": "2026-12-30T23:48:09+00:00"
+   "titulo": "Quem investiu R$ 10 mil no início de 2026 tem quanto hoje? Veja comparação",
+   "fonte": "Mais Goiás",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPQUFOblBjZEliWHV2Z0xiWk4yaWRVc28yX1JaeThKOGR1Zzduc29kQ0N6ZGpOcm50eGNWNHQ0R0Y2UGVrRHVOdE1GcVo2LTdLNUZTODdvVFVvVUxMOFJ4c195SUZWZklSYl9jdnpjRlRzZjY0aGFWcVNGXzBGZGZVZ3plT1ZmM3R1alFTeE12cXFGU2hfeFp0Q1JBOUdEeXp5aFk1eFpxcVZFQUFmLXpDN00xYzQ4OFBIRDYwQ2tTTF9reHFYeGZZQ0ZyY2VoQjUwWEtsWWpn?oc=5",
+   "data": "2026-12-31T19:47:29+00:00"
   },
   {
-   "titulo": "7 ações caem mais de 40% em 2026; confira os destaques de baixa do Ibovespa no ano",
-   "fonte": "InfoMoney",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ib3NHVTVwNE9wNkFlZWc5V3ZXNDRlOXVxbEpQM1F3VVRzWklzMGxVcmNrNElPdEg2YW1YZU1tckdFU3AwaEI4OUVISzRMOEthTGQyVnFHZXdIVy10RzQydEhzY0FGd3hwMHp0Qk1VRHUtQzlmVFHSAXtBVV95cUxOczU3dDJuYkdmVXpEZ1FtbTJWMDZwTC1ONzBKUGYyWG1XWk5zdEttZ3hzM0pmV091RXM3bUZ1bngtR2pwUmhleVhzdGFoeWVjSmZGYVNxZTZmY2JOc3VvYW1zRTNsNmljVnlqdEsyVzV1amxwQks1QUFvN3c?oc=5",
-   "data": "2026-12-30T23:22:19+00:00"
+   "titulo": "Bolsa fecha 2026 em alta de 4,33%; veja as ações que mais subiram",
+   "fonte": "Diário do Centro do Mundo",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQd3JIcUllbzBuekdhRFlpUTBNVTZQQWVjd0w2V0YzZy00OENzdzEtYnpRcUt2cWI5TEp0ZFB6eE82ekdMaVZ3cjRtT3VZQUhuZ2JiWXM2LXJwODc2Q2tadlBsdHpydm16ek5nVlBjdi1OdnNoTmM3UmIwQVNpMnlISDdheXJzcjBzZmpJeURXUXJpRmYwd3dxMC1FSmZsdmZDeWQ4WlFZWQ?oc=5",
+   "data": "2026-12-31T19:28:00+00:00"
   },
   {
-   "titulo": "Ibovespa cai no último pregão, mas fecha 2026 em alta de 4,33%; Vale (VALE3) tomba",
-   "fonte": "Suno - Investimentos Inteligentes",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPNzdpZlZJWXFZTWRnUHFqN09lRExNR1AyYzg3Yjl5SlpBcDIzTXNDcUxwTGZPMUN1X2tWNmV4UnVfaFplQnQ1UXhzUURRUEVZSUw0dndBSlZDUExQNVpoSElnc2luVENLSzdEeHNxTE0yQzVMUmF6RFVnb1JZbTNJZU4waE14b0nSAYwBQVVfeXFMTkdxcUVTWDhFWS1pT2lwaWh2YmY2Xzh0WngteFc4NERqMHg1WHZSd0MwdE1YNVk0d2Zsa0FfaUNzZHV3N3FTQjVoZ1RTc3RfbFB5NVBzaG5VMGxpa3QzUS1tREJxa2c4UGJHQkN5RzRFQ1Vjc2tqOW9Bc2EtN2FvWk1CN3RlOGRMcHJBd18?oc=5",
-   "data": "2026-12-30T23:09:27+00:00"
+   "titulo": "Só 10 ações do Ibovespa sobem em dezembro",
+   "fonte": "Portal Terra da Luz",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPeUNmTTJTOU5NNkxBS0xsTHZzUW1mM2hKSF9MWV9YOVhiLTRYUFFWdWdzUXlacENhem9XeWNXQ0EtMXF1VWxnMU9lSjQtZ01OWW1pQnBNVVg3SGVNWmltakNnLUZSbWI2QVpMd212elJfOUhQSzlXN2xnc2lBVk5wc0RHaDIxTm5OeVpZb21QYXRFUWE5bmw4SERZUnpsU0JiZXc?oc=5",
+   "data": "2026-12-31T13:49:40+00:00"
   },
   {
-   "titulo": "Ibovespa sobe 4,3% em 2026, mas 44 ações do índice acumulam queda",
-   "fonte": "Exame",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1RVW9lZzU2cGpGTE5OY3JSTHc4VExHQmNIR2pGZnozc2wyRXNSNTJKVEkxWDJiZVUxS293WDlfQk9ZUmFkWndMcDAzYzFvMGtOWEVNR1d6dGJMb2VyMFhoMUQ5LTk4VEtrVEVF?oc=5",
-   "data": "2026-12-30T22:54:54+00:00"
+   "titulo": "Ibovespa fecha 2026 com alta de 4,33% e dólar encerra o ano a R$ 5,73",
+   "fonte": "Conexão Política",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNV25wdXN4a0xGMWRnRFJ1LU53aDhjcWVUVkQxb0F5QUFWZW0tTmxHUEVITFFGWmJ1b3dWMjhuVGY4SkY4RkJpWW5CMGlOUXNfRTZ4UDRBQ2tGS3Nqd1J0WVl3VGFlUGRFOExSU3I0TmtBLXQ5a1BZVjVwSHVEeEVXS1drVmxTRzNaY2ZDSU10ZDBuZVpvb3BkeS1IT0o3Ujd4Vi1XWU1NSWVnclpVdkxn?oc=5",
+   "data": "2026-12-31T12:59:50+00:00"
   },
   {
-   "titulo": "Ibovespa fecha último pregão de 2026 em leve queda, enquanto dólar encerra o ano a R$ 5,73",
-   "fonte": "GPS Brasília",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5vcC1mRkZBVzVSd2xqczRCbnM5dWtUWER6b25RREtiaVFwX3hoaFNzdzJYWU96bUNpTkZZUG9qRkZnQ2NIVjhNSEtrYzNQTnFYUEg2N3h4bElqa0t0N1h1TkpqVWdCNWpMVFkxZzFwX1RlMnhEcUlFZjdTZw?oc=5",
-   "data": "2026-12-30T22:48:01+00:00"
+   "titulo": "Ibovespa sobe 4,33% em 2026, mas 42 das 74 empresas terminam o ano no vermelho",
+   "fonte": "Revista Empreende",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxON1o0TEE0anVPMFR3dHBsVTlDSWdJQS1QNmw4WG9UU01XcUJ1RE5DbmRiZm5fUjNFOVpiOEdoTEtuZXZEOWV6cUZ5N0VpY3hjcWhCMlRfMlRQVFJGZDNWeG01bm9iMndpWnVqNks4MXhsSnNxN01MTS15QjNpcTlGeXpUUTJwa09pU0VKR1VMWGtYcmR4SHlfRHJpV215VEdmdVB5eVZUQTNuRWNX?oc=5",
+   "data": "2026-12-31T11:58:00+00:00"
   },
   {
-   "titulo": "Teka registra prejuízo de -R$ 71,86 mi no terceiro trimestre de 2026",
-   "fonte": "TradeMap",
-   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5YNUdoZlRUaTZveDRLVU1DanZ1YmduenliLUFLbFhHNGk4RmZXRWlUZS1BcV9TZktqbWhzWDBrNTlwVWdvTEtZdlN3THIzOGdTOE9vOW5RYTY?oc=5",
-   "data": "2026-12-30T22:47:42+00:00"
+   "titulo": "Ibovespa fecha 2026 aos 168 mil pontos; dólar vai a R$ 5,73",
+   "fonte": "Paranashop",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBSS18wZklHRWtQUi1zRXB0SGRYSk5aNC01VnlCNTlkSFFGclNGS2MzMDJqdzVjcGxxVy1DeURKOFVnaHpEckY2bkprVFJwNHFFVW1KVnI2S0pMM1Jud1BDSXRJaFViWEJ0VlNaTXVB?oc=5",
+   "data": "2026-12-31T11:52:52+00:00"
   },
   {
-   "titulo": "Ibovespa fecha 2026 em alta superior a 4%, sem renovar o recorde",
-   "fonte": "ativovirtual.com.br",
-   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOa0dqY2NJU1pkZWN2ZHM0cllYZHo5cFZaNFpsYjdwQXdhM2NPMGtCSDY3UVgtRXNEUlBTdFFVZ21ibnRVT3B0Q3lPNkJqdHZVS0lsSUR2ZGtJWTFEWkhmY0t6eGZQUjNvVy1DZ1VUU2VyR2oxMkQ1OUdYaUkxU0FSWmZlZ2JJd2I1NGdxUFBVRnBJLU00cEtoT3dMR0pVdFcxVi1lVmRjTXNEb3M2NEE?oc=5",
-   "data": "2026-12-30T22:31:43+00:00"
+   "titulo": "Ibovespa termina 2026 com alta de 4,33%, apesar de queda em dezembro",
+   "fonte": "A Crítica de Campo Grande",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOSTRtRTBZRzZGdWtuSEtDeDI0UURaeE9rNks3a25HY1MwVGx0MG9ueGRac0lfdGpsU0tzNG85eW9GRXlDOHlVNmJielY4VHVnUzVCdDdCS1VpTmZOODB2Y0VnNXdtUTFnTzlUcEtaTUFWQ3JfQnltRjBIUVFRS0RzdGVTTQ?oc=5",
+   "data": "2026-12-31T11:40:44+00:00"
   },
   {
-   "titulo": "Ibovespa fecha último pregão do ano estável. Dólar fica cotado a R$ 5,73",
-   "fonte": "Metrópoles",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOT2ZoaG1vNDJBd0Z2anJfdkUyS0xOamFYdVVhY2V1andIWkJnSW5VcUQwQVJUMWtMOVA0WUROdktFbnpjZ19DMGM0bnpTRTFqeUtPUk1SOWd0cUlXTnZGYUJ5ZWxRLU80cHJnUnZUYzNZUGw4N0xTdTFzMEZEQ0F4SWF4cFRtV2JWcXlVam1Zc1l5dnZIV0tSYlQzeDRCWWwzbGdxTThn?oc=5",
-   "data": "2026-12-30T22:29:00+00:00"
+   "titulo": "Veja o ranking dos investimentos que mais renderam em 2026",
+   "fonte": "ISTOÉ DINHEIRO",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5pYkJhRmloT3V4Vm5qNl9DWkt0S2JOM0VLUjZKakduZFdLd1p2RUk4ZlBVS1E5WFQzd0NNeXFNUDlsMnVaRXNZT0hiMWNzVjRYbktTWmRBQVJ6ZW5XTFY3OXVaWW9RUQ?oc=5",
+   "data": "2026-12-31T11:39:19+00:00"
   }
  ]
 }
