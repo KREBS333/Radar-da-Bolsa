@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T01:57:58.756380+00:00",
+ "atualizado": "2027-01-01T20:56:52.183215+00:00",
  "acoes": [
   {
    "ticker": "^BVSP",
@@ -12,7 +12,7 @@
    "min52": 160059,
    "max52": 209714,
    "valorMercado": null,
-   "coletado": "2027-01-01T01:57:43.176266+00:00"
+   "coletado": "2027-01-01T20:56:36.282514+00:00"
   },
   {
    "ticker": "PETR4",
@@ -25,7 +25,7 @@
    "min52": 29.53,
    "max52": 59.79,
    "valorMercado": 572763187827,
-   "coletado": "2027-01-01T01:57:44.266549+00:00"
+   "coletado": "2027-01-01T20:56:37.411750+00:00"
   },
   {
    "ticker": "VALE3",
@@ -38,7 +38,7 @@
    "min52": 54.06,
    "max52": 91.62,
    "valorMercado": 215457970678,
-   "coletado": "2027-01-01T01:57:45.365801+00:00"
+   "coletado": "2027-01-01T20:56:38.575565+00:00"
   },
   {
    "ticker": "ITUB4",
@@ -51,7 +51,7 @@
    "min52": 37.35,
    "max52": 50.85,
    "valorMercado": 459721837677,
-   "coletado": "2027-01-01T01:57:46.466152+00:00"
+   "coletado": "2027-01-01T20:56:39.706982+00:00"
   },
   {
    "ticker": "BBDC4",
@@ -64,7 +64,7 @@
    "min52": 13.44,
    "max52": 23,
    "valorMercado": 150585436138,
-   "coletado": "2027-01-01T01:57:47.569899+00:00"
+   "coletado": "2027-01-01T20:56:40.842218+00:00"
   },
   {
    "ticker": "BBAS3",
@@ -77,7 +77,7 @@
    "min52": 14.02,
    "max52": 27.81,
    "valorMercado": 84752857395,
-   "coletado": "2027-01-01T01:57:48.681954+00:00"
+   "coletado": "2027-01-01T20:56:41.963824+00:00"
   },
   {
    "ticker": "ABEV3",
@@ -90,7 +90,7 @@
    "min52": 13.34,
    "max52": 17.04,
    "valorMercado": 232669885339,
-   "coletado": "2027-01-01T01:57:49.790280+00:00"
+   "coletado": "2027-01-01T20:56:43.093473+00:00"
   },
   {
    "ticker": "ITSA4",
@@ -103,7 +103,7 @@
    "min52": 11.63,
    "max52": 16.63,
    "valorMercado": 146345180716,
-   "coletado": "2027-01-01T01:57:50.861485+00:00"
+   "coletado": "2027-01-01T20:56:44.222676+00:00"
   },
   {
    "ticker": "WEGE3",
@@ -116,7 +116,7 @@
    "min52": 41.15,
    "max52": 54.53,
    "valorMercado": 198345475866,
-   "coletado": "2027-01-01T01:57:51.954235+00:00"
+   "coletado": "2027-01-01T20:56:45.343991+00:00"
   },
   {
    "ticker": "B3SA3",
@@ -129,7 +129,7 @@
    "min52": 11.83,
    "max52": 24.28,
    "valorMercado": 75063718458,
-   "coletado": "2027-01-01T01:57:53.052962+00:00"
+   "coletado": "2027-01-01T20:56:46.476044+00:00"
   },
   {
    "ticker": "PRIO3",
@@ -142,7 +142,7 @@
    "min52": 40.19,
    "max52": 74.6,
    "valorMercado": 49930052098,
-   "coletado": "2027-01-01T01:57:54.131611+00:00"
+   "coletado": "2027-01-01T20:56:47.600196+00:00"
   },
   {
    "ticker": "RENT3",
@@ -155,7 +155,7 @@
    "min52": 26.21,
    "max52": 54.87,
    "valorMercado": 31260139189,
-   "coletado": "2027-01-01T01:57:55.218438+00:00"
+   "coletado": "2027-01-01T20:56:48.720160+00:00"
   },
   {
    "ticker": "MGLU3",
@@ -168,7 +168,7 @@
    "min52": 3.76,
    "max52": 13.93,
    "valorMercado": 6430512087,
-   "coletado": "2027-01-01T01:57:56.319079+00:00"
+   "coletado": "2027-01-01T20:56:49.839957+00:00"
   }
  ],
  "economico": {
@@ -176,58 +176,58 @@
  },
  "noticias": [
   {
-   "titulo": "Bolsas dos EUA têm perdas de até 2,76% na última semana do ano",
-   "fonte": "Poder360",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNQW84YlhFUS11TWI1cFdmaVR0YUJJMXVMcHRBc3dqZS0zNHcxa2lDc2FCaWRZRi1wbldBeU9RTDlpaHJ2TWRJZHhHeU02TDh0NmhJS04tYnVJTlI3bVEtQjNmOUMwR1ppUzd4Q2ZaajJnWG9zQl8wb0RqLWtzemV0dm42SkZjeXV1eHg2Zndpdmc4RkhBWThvaDFHX1d1cGhETmRicHlKTQ?oc=5",
-   "data": "2026-12-31T22:45:18+00:00"
-  },
-  {
-   "titulo": "Ibovespa caminha para fechar ano turbulento no verde, mas desafios de hoje pavimentam estrada para 2027",
-   "fonte": "CNN Brasil",
-   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPWHdNS3k2QllBVS1RRzFZMnlSVkc1TW1YczFNMU1zYmdFdUl0TjJsNkJVOXBOM1dEa0RFNVpwOUVkSG9UaUVaMVU5V05iZlloWThpb0E3S3NPUmo0eTktYWVMbjUzZWxVVnNtOW9PTGVfMDRIUFBKUk52aEI4cFY5S0ZkemRTcmcwMWxscEY0eGcxaDk4ZWFNZlNkOHNWOGx2bi0tSVo0dHRxcU5OWld2QVE4MW94M0FYMEdZMG1FZVpHaEVnUGZHUTFqVlNKVXg2bmRBMDA1cmUyV0hGYUl4Z2lUMVdCd01WcFRB?oc=5",
-   "data": "2026-12-31T21:42:28+00:00"
-  },
-  {
-   "titulo": "Ibovespa sobe na contramão de Wall Street; Magalu despenca quase 20% e dólar cai a R$ 5,68",
-   "fonte": "Estadão",
-   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNU2VUV1hxblFpSUo5T3Z5WFJ1VVJUVFk1S08wLUZZNHZIVVRTLVFlSUtNYUF4d3RnNFNxckpUY3RyRjhmbFFjR0p3aFpGb19PSGdwWW5UcC04dFBpSEtYUE4xM1pkWVAyRXlpVEZ5bC1oeE9mdE5xdDllQ3NyUk10ZjcyY3ZaV05GbkdySXBTN0JkTTRwR19ZY2xBTFhfWThqUkcwZmM5VndxcVJjSkRja3VSVjYweXAxWF9MTTVCb05BbTU4eXRvejNLQkhTUnFJamdxdzNWZWhLUkxXOGN3TlIyQUthdDkxbDNZ?oc=5",
-   "data": "2026-12-31T20:41:00+00:00"
-  },
-  {
-   "titulo": "Ibovespa despenca e Petrobras (PETR4) tem novo preço-alvo",
-   "fonte": "Acionista.com.br",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPNFJ6dzB0Sy1Kd2N4VFRMbjlVRy0xVmZqTFFQaUx6Q2FHbF9MNkE5aG5LUFA5NXNvYU4yUkwxVTVhMHVCR2dFc3FGZEhRel8yT2pkVDktbGJlYVdrQ1dPV1J1TmhCYzQtUmFjSDdvQ1dZRFRTVzBiQ21KUEtrNjVYaUpNLS16eDh4?oc=5",
-   "data": "2026-12-31T20:17:08+00:00"
-  },
-  {
-   "titulo": "Ibovespa vira para queda no último pregão de 2026 e perde os 168 mil pontos; dólar sobe a R$ 5,73",
-   "fonte": "Estadão",
-   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPbWRpcHpKSGJIUWM0UmY3NEhfMEs1UlRRRExrTzZsVTRBU0NKRE14MVEwWEV3YlRhTUxVZjNwdTh5bk9pU2hwMWdLTVZ0MG9FZkZLaFN1dnkyMWt1ZmRPY1hmTHlIenExd2N5WkdXWTNKazBBNEdoSU43WFVOS0liaW5HeG5tV1kxR1pWRmN1M2ZyQXIwV2llQVUyc2VTMWlHRU9ENWFpZklUNW9NcjhvbGJ1ZjRQbDVYSFF5LXF0bVlLTHN4VW45UDJOdDA5YjJCektMY3o4VU11OXM?oc=5",
-   "data": "2026-12-31T19:54:50+00:00"
-  },
-  {
-   "titulo": "Quem investiu R$ 10 mil no início de 2026 tem quanto hoje? Veja comparação",
-   "fonte": "Mais Goiás",
-   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPQUFOblBjZEliWHV2Z0xiWk4yaWRVc28yX1JaeThKOGR1Zzduc29kQ0N6ZGpOcm50eGNWNHQ0R0Y2UGVrRHVOdE1GcVo2LTdLNUZTODdvVFVvVUxMOFJ4c195SUZWZklSYl9jdnpjRlRzZjY0aGFWcVNGXzBGZGZVZ3plT1ZmM3R1alFTeE12cXFGU2hfeFp0Q1JBOUdEeXp5aFk1eFpxcVZFQUFmLXpDN00xYzQ4OFBIRDYwQ2tTTF9reHFYeGZZQ0ZyY2VoQjUwWEtsWWpn?oc=5",
-   "data": "2026-12-31T19:47:29+00:00"
-  },
-  {
-   "titulo": "Bolsa fecha 2026 em alta de 4,33%; veja as ações que mais subiram",
-   "fonte": "Diário do Centro do Mundo",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQd3JIcUllbzBuekdhRFlpUTBNVTZQQWVjd0w2V0YzZy00OENzdzEtYnpRcUt2cWI5TEp0ZFB6eE82ekdMaVZ3cjRtT3VZQUhuZ2JiWXM2LXJwODc2Q2tadlBsdHpydm16ek5nVlBjdi1OdnNoTmM3UmIwQVNpMnlISDdheXJzcjBzZmpJeURXUXJpRmYwd3dxMC1FSmZsdmZDeWQ4WlFZWQ?oc=5",
-   "data": "2026-12-31T19:28:00+00:00"
+   "titulo": "Como foram as empresas cearenses na bolsa em 2026?",
+   "fonte": "Diário do Nordeste",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOWU5na2otNEFqa3ZobmlWazVPWnBCN3p3NEpOTVRkcTFtSEF4M2ZOcHpBVThydk44T25SdDIwVXYyM2hwc0Jaa3QzUHNLSmVzbVhWQmFybmRuaTI2Q3FpSDhsTmlZdjZ4UUZUWUx4d3NIQTVqYk5ZVDVLUkxpY0lmUGg0V1RYUVZDS0RRdmpTcjBHZ00xSXVOck0zNnhjYllMVTBHMEI5Skl2Ylpfb3JrMll2djNHcHdNVmY4d2daemFOS21rUlJoU1kzUkVaSFVlUnpOb1Bn?oc=5",
+   "data": "2027-01-01T19:30:33+00:00"
   },
   {
    "titulo": "Ibovespa escapa da queda puxado pela Petrobras após ataque dos EUA a Cuba; dólar sobe",
    "fonte": "Estadão",
    "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQaUNyOHJIVzA2bU4tc0ZOTXowRlFqZ0stVFloeGV2NzQxcWVOclhROElQcTh6VXdUby01WmE0Q3gtdzNXVWdlNlhCQ2dwUjl4Y0FhUVdObVE2T1JLV3pqUXdEbUNEcklHcW9ubjJxdU5IcG1CcGZIeldfa2F1MzZib0Zva09mS3R4THpBTFN0dFI5UTV0UlpCVmpFX3FRWTlQX3B2eWV6M0E4OHlQcUpjNGNrcURnX1JtWlYxQTRwQ1hFSy0zZkZERm5SU01ZQmdMaDU1WkhwZkVLXzJzcnVpS2h0UWZCSDUt?oc=5",
-   "data": "2026-12-31T19:11:18+00:00"
+   "data": "2027-01-01T17:42:36+00:00"
   },
   {
-   "titulo": "Pior que o Ibovespa: as 10 ações que mais deram dor de cabeça em 2026",
-   "fonte": "Investidor10",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNRTBPamtoTkpXajFDcEZJc2dEa2ZEbWhsYnZieEkzT0dDdjBodjBkZ0NzajJxdFRYTV9wSUV4TmFIY2g0VVVyc1M0MEhkQ29yUkN2YUI1dHA3Qk1RUDFFVVZHVzFMWDJQVXNYb1JiV3hZUDdMQkVVNk1VQWZMaGRBMTk5a2NncmhEVnNaNW0zaEQ3dXZzUm5wZWdUSU9IZXd5ODB6UVBOU1JtX2ZlZno1Z09lZ9IBuAFBVV95cUxQT3hVV0tNWFdrLXhONzktTk1TeXFWYjdUbDZGYVZLREp2VDdFWmR0S2NmcE14RzM0Q3pwbnU5QzM3dUtrZHh2S0dkbjlNeGlMUC1vRVFBaU9Ic2tjNkJfVU1VeERKSHBBeVpEdXlhc3F6M3VmSTVnZVRVdjBReVhLNmZNR1ByN3plTUFDXzlZa1c2NFBsYUFUWUczLUVIRE9ldHU5aTFGeFBpVzZLQkhxQUE5M01WcmR2?oc=5",
-   "data": "2026-12-31T18:51:00+00:00"
+   "titulo": "Mercado: B3 reabre segunda com Focus e IPCA no radar Bolsa ficou fechada no dia 31 e no feriado desta sexta (1º) e volta na segunda (4), às 10h; janeiro tem IPCA no dia 12 e reuniões do Copom e do Fed nos dias 26 e 27",
+   "fonte": "Portal Terra da Luz",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPU0lQdTVTaVEwU3czZlpTaFRhNTJGZlJyaHlxUW5vUThIc3kyaVIweF90VU9TcVhwem5fVUVCeDI0TDJpalRNWGNpLTBqdnI5dWhyMDdCaEVhN0x1YXcxVlNncUE1M1RxM1l6TlFBTHZuQjVHSnRKMnZyYmx1NXZPR251cEtNbXdST2Jub0JhZTJNT3Rad1VZQW93?oc=5",
+   "data": "2027-01-01T16:15:45+00:00"
+  },
+  {
+   "titulo": "Ibovespa sobe na contramão de Wall Street; Magalu despenca quase 20% e dólar cai a R$ 5,68",
+   "fonte": "Estadão",
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNU2VUV1hxblFpSUo5T3Z5WFJ1VVJUVFk1S08wLUZZNHZIVVRTLVFlSUtNYUF4d3RnNFNxckpUY3RyRjhmbFFjR0p3aFpGb19PSGdwWW5UcC04dFBpSEtYUE4xM1pkWVAyRXlpVEZ5bC1oeE9mdE5xdDllQ3NyUk10ZjcyY3ZaV05GbkdySXBTN0JkTTRwR19ZY2xBTFhfWThqUkcwZmM5VndxcVJjSkRja3VSVjYweXAxWF9MTTVCb05BbTU4eXRvejNLQkhTUnFJamdxdzNWZWhLUkxXOGN3TlIyQUthdDkxbDNZ?oc=5",
+   "data": "2027-01-01T14:48:56+00:00"
+  },
+  {
+   "titulo": "Depois de despencar mais de 20% na véspera, Magalu é a quarta ação com maior alta no Ibovespa hoje",
+   "fonte": "Estadão",
+   "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNTzZTSGlMM1BNV0ItdXdHdlY2OHR0S0J5ZHVIN3Q3UkZWaXpvN3YtNjVDbHh5Y056MkxWSG9sVmdIU2k3Nk8yaXMxekFSbEVUcjZHQVBQMDctdXliWlhKMWhxdk5KNGxhazlEclE4R1BEQjZMeURpeFJJWEpWLXlpWC1uaE10aFEtb1Z6Z1hrMFVoSzhBMFQ0LVNlY3Mzc1l3ckw5S251bGNETjlWNGk0em43anVFRzFhTjFjWDZVRmVkTFdKcTRTeDVWX0V0NFBTQl9YWlhDUlp2TnI1QTBhUFZZVWwydG12T2ZWZTZRR2xVR2wtSzJ3?oc=5",
+   "data": "2027-01-01T13:40:14+00:00"
+  },
+  {
+   "titulo": "M1RN34 dispara 653,23% e NVDC34 cai 30,28%: o que muda nos BDRs",
+   "fonte": "ativovirtual.com.br",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPOU44RGJiak1ZVExUanYxcmNPZVpNVC1yWGR3REloa3RzSFhoalpTLWYyYnkxZWthZFZqNVVWRlY0czFTUy1LUkplRDhIdVZnNHFEWjQ2bVJlVEhEQ0FKRjVKSUVGQjNZZFJyb2RBaWVOV3RfNnFnNXg2aDNSblJtZlBKel9RZnphUmNmcUlZdDhiT3NwUks5elprU1dHTHFFX3JNaEZvcTQ?oc=5",
+   "data": "2027-01-01T13:18:30+00:00"
+  },
+  {
+   "titulo": "CDI lidera ganhos de 2026 com 12,72% e supera Ibovespa e poupança",
+   "fonte": "ativovirtual.com.br",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOcWpmaV9pSDZnckkzTHgxVGVBeV9TNVduSE02aGtCdFlqVTBsT3p3aHd3bGt1eWlRY1dUTGxGSVIxcDRiaWtENTBhMC1QdXlDS0kwNDVxZ1hfQVBKNWpJN254Y05iUzBwb0JLN0IybDJOUkVwcHF2amtsZ1kyZTFCb09VQlg3eTRMem1US2djUGczMVhGSWZidk5LS2pCR1NqUVY3d1NJOUtSRkR6eDdr?oc=5",
+   "data": "2027-01-01T13:16:16+00:00"
+  },
+  {
+   "titulo": "O que esperar das ações de Vale (VALE3) e Petrobras (PETR4) em 2027?",
+   "fonte": "BPMoney",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTW9MSWJMVVFnSEVyakxfWFJMcVozSzdhU1FTMm8tVFVsUzVzOEZzV202QkhoQmp3ellTb3ZkeTRETWNFYWtNQTVBQ0RXc0o2NFVUYUFBTWxZVWJNNGZDNG8tcFRuZUJyOGNPWnpHNVZGMUMtSUxUVVlTQ1NHWG1XMTBTTVNna1c5YThjMFUwNmQ5enBIQXNGSmxMc1o?oc=5",
+   "data": "2027-01-01T11:00:00+00:00"
+  },
+  {
+   "titulo": "Ibovespa em 2027: até onde a Bolsa pode chegar e quais ações estão no radar dos analistas?",
+   "fonte": "Estadão",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORmtjaVphSEFnZHVMYnFtbUJNRmV3bGs1QWhIS2ZXME5FTnRZQVJyQTEyRFdTN19IOHE5NlVCZmRCRF90dzVJakRSWFZvOGs1dDR0MjFzYThtZjFMU2NmaUxwQXJIajJ2M1JtamhkWV9GRVdMRWlhbURaOHMzeEdsZGxjemctUjVYa3AxWmlGdF9ya3c1cFNEcVpVWUNiOUxINncxV1pPaXB1ZWhqTWpfSmE5X1UzTWIxNUw2akxLQXFqWmtrd1VjVXRXVkd3b0FuWHFjSDlxNU5GUdIB3wFBVV95cUxPcmVxaXRBRlAzRVNoUlZGWDBnaVVVNkpEek52UVdZT2dNMHRfU1FTWElGb3dmNHBFWFVqaGdtQUswZ3NlU191bWZzQmltWDU0NUdNOWs4eDRvei05T1QycEZMdHVOLXZrQm1IcUV1QW5oUUxBcUNPLUl6YzFEeWpNZDMzWTcxWk5UcWs5THRjLXcxV1JfOVJQbDhSVncyalpGVGwzd2ktckh2dk9qY1BHTVhkQ1VMa2lkNmhELWpGT1BoZkFqa0gtSUhWSzRYWDEtejFBX2d0eFBBNzJOTmpr?oc=5",
+   "data": "2027-01-01T08:30:00+00:00"
   }
  ]
 }
